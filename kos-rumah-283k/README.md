@@ -19,3 +19,8 @@ Caption: Harga rumah tu baru permulaan 😅 Ini kos yang ramai pembeli rumah per
 - `voiceover_ashraf_v2.mp3` + `timings_v2.json`: voiceover and word timings
 - `preview_v2_storyboard.png`: the approved preview
 - Rebuild: `python3 build_v2.py <frames_dir> <work_dir>`
+
+## Theme B: Tropika Segar (teal/yellow/coral, Montserrat)
+- `kos_rumah_RM283K_v2_themeb.mp4`: version 2 in theme B, 57 s
+- Rebuild: `node render_slides.js <frames_dir> b` then `THEME=b python3 build_v2.py <frames_dir> <work_dir>`
+- Theme A (purple neon, Poppins) is also available: use `a` / `THEME=a`

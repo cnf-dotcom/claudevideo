@@ -2,7 +2,12 @@
 import subprocess, sys, os
 FR = sys.argv[1]            # folder of rendered slide frames (render_slides.js)
 WORK = sys.argv[2]          # scratch folder
-OUT = "kos_rumah_RM283K_v2.mp4"
+THEME = os.environ.get("THEME", "")   # "", "a" or "b" (must match render_slides.js)
+# caption font, caption box colour, highlight colour (ASS BGR), progress track, progress bar
+TH = {"":  ("Inter", 68, "521D14", "29B4F0", "0x1e2a6e", "0xf0b429"),
+      "a": ("Poppins ExtraBold", 84, "38061C", "3EFFC8", "0x3b0f73", "0xc8ff3e"),
+      "b": ("Montserrat ExtraBold", 84, "373B05", "3FD2FF", "0x0b5d56", "0xffd23f")}[THEME]
+OUT = "kos_rumah_RM283K_v2.mp4" if not THEME else f"kos_rumah_RM283K_v2_theme{THEME}.mp4"
 FPS = 30
 
 import json
@@ -10,7 +15,7 @@ D = 0.3                      # voice starts 0.3s in, over the on-screen opening 
 W = [(x+D, y+D) for x, y in json.load(open("timings_v2.json"))]
 assert len(W) == 120
 TOTAL = round(W[-1][1] + 1.2, 2)
-G = r"{\c&H29B4F0&}"   # gold (BGR)
+G = "{\\c&H" + TH[3] + "&}"   # highlight (BGR)
 R = r"{\c&HFFFFFF&}"
 # (number of spoken words, on-screen text) — numbers shown as written, not as spoken
 CH = [(4,"Ramai ingat beli rumah"),
@@ -42,7 +47,7 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Inter,68,&H00FFFFFF,&H00FFFFFF,&H00521D14,&H00521D14,-1,0,0,0,100,100,0,0,3,22,0,2,100,100,520,1
+Style: Cap,{TH[0]},{TH[1]},&H00FFFFFF,&H00FFFFFF,&H00{TH[2]},&H00{TH[2]},{-1 if not THEME else 0},0,0,0,100,100,0,0,3,{22 if not THEME else 24},0,2,{100 if not THEME else 80},{100 if not THEME else 80},{520 if not THEME else 420},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -62,9 +67,9 @@ for s in range(6):
 open(f"{WORK}/list.txt","w").write("\n".join(lst))
 
 # progress bar along the bottom + captions + voiceover
-fc = (f"[0:v]drawbox=x=0:y=1904:w=1080:h=16:color=0x1e2a6e@0.25:t=fill[bg];"
-      f"color=c=0xf0b429:s=1080x16:r={FPS}[bar];"
-      f"[bg][bar]overlay=x='-W+W*t/{TOTAL}':y=1904:shortest=1,ass={WORK}/caps.ass[v]")
+fc = (f"[0:v]drawbox=x=0:y=1904:w=1080:h=16:color={TH[4]}@0.25:t=fill[bg];"
+      f"color=c={TH[5]}:s=1080x16:r={FPS}[bar];"
+      f"[bg][bar]overlay=x='-W+W*t/{TOTAL}':y=1904:shortest=1,ass={WORK}/caps.ass:fontsdir=fonts[v]")
 subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","0","-i",f"{WORK}/list.txt",
     "-i","voiceover_ashraf_v2.mp3","-filter_complex",fc,"-map","[v]","-map","1:a","-af",f"adelay={int(D*1000)}:all=1,apad","-t",str(TOTAL),
     "-c:v","libx264","-crf","20","-preset","medium","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k",
