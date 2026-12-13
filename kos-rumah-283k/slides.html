@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<style>
+  :root{--navy:#1e2a6e;--navy2:#141d52;--gold:#f0b429;--cream:#fdf6e3;--ink:#1b1f33;--muted:#5b6280;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;background:var(--cream);color:var(--ink)}
+  .slide{position:absolute;inset:0;display:none;padding:120px 80px 0}
+  .slide.on{display:block}
+  .bg-navy{background:radial-gradient(120% 80% at 50% 0%,#2b3a8f 0%,var(--navy) 45%,var(--navy2) 100%);color:#fff}
+  .tag{display:inline-block;font-weight:800;font-size:34px;letter-spacing:4px;text-transform:uppercase;padding:14px 28px;border-radius:999px;background:var(--gold);color:var(--navy2)}
+  .brand{position:absolute;top:60px;left:80px;font-weight:700;font-size:28px;letter-spacing:3px;opacity:.7}
+  .pg{position:absolute;top:60px;right:80px;font-weight:700;font-size:28px;opacity:.6}
+  h1{font-weight:900;line-height:1.05;letter-spacing:-2px}
+  .big{font-size:120px}
+  .gold{color:var(--gold)}
+  .num{font-weight:900;font-size:260px;line-height:1;color:var(--gold);letter-spacing:-8px}
+  .card{background:#fff;border-radius:36px;padding:44px 48px;box-shadow:0 18px 50px rgba(20,29,82,.12);margin-top:36px}
+  .row{display:flex;align-items:center;gap:32px}
+  .ic{flex:none;width:96px;height:96px;border-radius:28px;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900}
+  .t1{font-size:54px;font-weight:800;line-height:1.15}
+  .t2{font-size:38px;color:var(--muted);line-height:1.35;margin-top:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:22px;margin-top:40px}
+  .chip{font-size:44px;font-weight:700;padding:24px 36px;border-radius:999px;background:#fff;box-shadow:0 10px 30px rgba(20,29,82,.12)}
+  .note{font-size:36px;color:var(--muted);margin-top:30px}
+  /* animations */
+  .a{opacity:0;animation:up .6s cubic-bezier(.2,.8,.2,1) forwards;animation-play-state:paused}
+  .p{opacity:0;animation:pop .55s cubic-bezier(.3,1.5,.5,1) forwards;animation-play-state:paused}
+  @keyframes up{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+  @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+  .d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}.d5{animation-delay:.75s}.d6{animation-delay:.9s}.d7{animation-delay:1.05s}
+  .strike{position:relative;display:inline-block}
+  .strike::after{content:"";position:absolute;left:-10px;right:-10px;top:52%;height:14px;background:#e5484d;border-radius:8px;transform:scaleX(0);transform-origin:left;animation:sx .5s .9s ease-out forwards;animation-play-state:paused}
+  @keyframes sx{to{transform:scaleX(1)}}
+  .house{font-size:220px;line-height:1}
+</style></head><body>
+
+<!-- 0 hook -->
+<section class="slide bg-navy" id="s0">
+  <div class="brand">TIPS HARTANAH</div><div class="pg">#2</div>
+  <div style="margin-top:160px" class="a"><span class="tag">Beli rumah</span></div>
+  <h1 class="big a d1" style="margin-top:50px;font-size:190px" ><span class="gold">RM283K</span></h1>
+  <h1 class="a d2" style="font-size:104px;margin-top:30px">kena sedia duit berapa?</h1>
+  <div class="house p d4" style="margin-top:70px">🏠💸</div>
+</section>
+
+<!-- 1 intro -->
+<section class="slide" id="s1">
+  <div class="brand" style="color:var(--navy)">TIPS HARTANAH</div>
+  <div style="margin-top:140px" class="a"><span class="tag" style="background:var(--navy);color:#fff">Ramai ingat…</span></div>
+  <h1 class="a d1" style="font-size:110px;margin-top:50px;color:var(--navy)">Harga rumah<br><span class="strike">= kos sebenar</span></h1>
+  <div class="card a d3" style="margin-top:80px">
+    <div class="t1">Sebenarnya ada <span style="color:#d97706">kos lain</span> yang orang jarang cerita.</div>
+  </div>
+  <div class="row p d5" style="margin-top:60px;gap:24px;justify-content:center">
+    <div class="ic">1</div><div class="ic">2</div><div class="ic">3</div>
+  </div>
+</section>
+
+<!-- 2 deposit -->
+<section class="slide" id="s2">
+  <div class="row a"><div class="num">1</div><div><span class="tag">Kos #1</span><h1 style="font-size:110px;color:var(--navy);margin-top:16px">Deposit</h1></div></div>
+  <div class="card a d2">
+    <div class="row"><div class="ic">🏦</div><div><div class="t1">Bank bagi loan sampai <span style="color:var(--navy)">90%</span></div></div></div>
+  </div>
+  <div class="card a d3" style="background:var(--navy);color:#fff">
+    <div class="row"><div class="ic" style="background:var(--gold);color:var(--navy);font-size:36px">10%</div><div><div class="t1">Bayar sendiri</div><div class="t2" style="color:#c9cff0">10% × RM283,000 ≈ <b class="gold">RM28,300</b></div></div></div>
+  </div>
+  <div class="note a d5">* Kecuali skim tertentu, cth. <b>LPPSA</b></div>
+</section>
+
+<!-- 3 legal -->
+<section class="slide" id="s3">
+  <div class="row a"><div class="num">2</div><div><span class="tag">Kos #2</span><h1 style="font-size:92px;color:var(--navy);margin-top:16px">Kos guaman &amp; duti setem</h1></div></div>
+  <div class="card a d2"><div class="row"><div class="ic">📄</div><div><div class="t1">Perjanjian Jual Beli</div><div class="t2">Fi guaman + duti setem</div></div></div></div>
+  <div class="card a d3"><div class="row"><div class="ic">🏦</div><div><div class="t1">Perjanjian Loan</div><div class="t2">Fi guaman + duti setem</div></div></div></div>
+  <div class="card a d5" style="background:#fff4d6"><div class="row"><div class="ic" style="background:var(--gold);color:var(--navy)">✓</div><div><div class="t1">Pembeli rumah pertama?</div><div class="t2">Mungkin layak dapat pengecualian. Tanya peguam anda.</div></div></div></div>
+</section>
+
+<!-- 4 after keys -->
+<section class="slide" id="s4">
+  <div class="row a"><div class="num">3</div><div><span class="tag">Kos #3</span><h1 style="font-size:100px;color:var(--navy);margin-top:16px">Lepas dapat kunci 🔑</h1></div></div>
+  <div class="chips">
+    <div class="chip p d1">💧⚡ Deposit air &amp; elektrik</div>
+    <div class="chip p d2">🛡️ Insurans rumah</div>
+    <div class="chip p d3">🪟 Langsir</div>
+    <div class="chip p d4">🌀 Kipas</div>
+    <div class="chip p d5">🍳 Dapur</div>
+  </div>
+  <div class="card a d7" style="background:var(--navy);color:#fff;text-align:center;margin-top:60px">
+    <div class="t2" style="color:#c9cff0">Benda kecil, tapi bila campur…</div>
+    <div style="font-size:96px;font-weight:900;margin-top:10px" class="gold">cecah RIBUAN</div>
+  </div>
+</section>
+
+<!-- 5 tips + CTA -->
+<section class="slide bg-navy" id="s5">
+  <div class="brand">TIPS HARTANAH</div>
+  <div style="margin-top:140px" class="a"><span class="tag">Tips saya 💡</span></div>
+  <h1 class="a d1" style="font-size:96px;margin-top:50px">Sediakan <span class="gold">beberapa ribu lagi</span> selain deposit.</h1>
+  <div class="card a d3" style="margin-top:80px;text-align:center">
+    <div class="t2">Nak senarai penuh untuk rumah di projek kami?</div>
+    <div style="font-size:84px;font-weight:900;color:var(--navy);margin-top:20px">Komen <span style="background:var(--gold);padding:4px 28px;border-radius:20px">KOS</span></div>
+    <div class="t2" style="margin-top:14px">saya DM 📩</div>
+  </div>
+</section>
+
+<script>
+function show(n){document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('on',i===n));}
+function seek(ms){document.getAnimations().forEach(a=>{a.pause();a.currentTime=ms;});}
+</script>
+</body></html>
