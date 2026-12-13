@@ -2,10 +2,12 @@
 const { chromium } = require('playwright');
 const path = require('path');
 const out = process.argv[2];
+const theme = process.argv[3] || '';  // '', 'a' or 'b'
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  await p.goto('file://' + path.resolve(__dirname, 'slides.html'));
+  await p.goto('file://' + path.resolve(__dirname, 'slides.html') + (theme ? '#' + theme : ''));
+  await p.evaluate(() => document.fonts.load('900 40px Poppins').then(() => document.fonts.load('900 40px Montserrat')));
   await p.evaluate(() => document.fonts.ready);
   const FPS = 30, N = 48;
   for (let s = 0; s < 6; s++) {
