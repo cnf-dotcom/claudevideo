@@ -13,3 +13,9 @@ Rebuild:
     python3 build.py <frames_dir> <work_dir>
 
 Caption: Harga rumah tu baru permulaan 😅 Ini kos yang ramai pembeli rumah pertama terlepas pandang. Komen "KOS" untuk senarai penuh!
+
+## Version 2: opening line on screen only, not spoken
+- `kos_rumah_RM283K_v2.mp4`: final video, 57 s
+- `voiceover_ashraf_v2.mp3` + `timings_v2.json`: voiceover and word timings
+- `preview_v2_storyboard.png`: the approved preview
+- Rebuild: `python3 build_v2.py <frames_dir> <work_dir>`
