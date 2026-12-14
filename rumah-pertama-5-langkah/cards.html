@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:700;src:url(../kos-rumah-283k/fonts/Montserrat-700.ttf)}
+@font-face{font-family:M;font-weight:800;src:url(../kos-rumah-283k/fonts/Montserrat-800.ttf)}
+@font-face{font-family:M;font-weight:900;src:url(../kos-rumah-283k/fonts/Montserrat-900.ttf)}
+:root{--navy:#22289a;--navy2:#141a6e;--yellow:#f5d400;--gold:#d8c878}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:M;background:transparent}
+.frame{position:absolute;inset:0;display:none}
+body[data-card=title] #title, body[data-card=steps] #steps, body[data-card=end] #end{display:block}
+body.bg{background:url(eugene_reference.webp) center/cover}
+.logo{position:absolute;top:70px;right:60px;width:190px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+/* opening title */
+#title .box{position:absolute;top:850px;left:70px;right:70px;text-align:center}
+#title .kicker{display:inline-block;background:var(--yellow);color:var(--navy2);font-weight:900;font-size:64px;
+  padding:14px 34px;border-radius:18px;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+#title h1{margin-top:22px;color:#fff;font-weight:900;font-size:104px;line-height:1.02;letter-spacing:-1px;
+  -webkit-text-stroke:3px var(--navy2);paint-order:stroke fill;text-shadow:0 8px 0 var(--navy2),0 14px 30px rgba(0,0,0,.45)}
+/* steps recap */
+#steps .panel{position:absolute;top:800px;left:150px;right:150px;background:rgba(20,26,110,.92);border:5px solid var(--gold);
+  border-radius:36px;padding:28px 40px 14px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#steps .row{display:flex;align-items:center;gap:24px;margin-bottom:14px}
+#steps .num{flex:none;width:64px;height:64px;border-radius:50%;background:var(--yellow);color:var(--navy2);
+  font-weight:900;font-size:38px;display:flex;align-items:center;justify-content:center}
+#steps .lbl{color:#fff;font-weight:800;font-size:48px}
+#steps .row.last .lbl{color:var(--yellow)}
+#steps .arrow{color:var(--gold);font-weight:900;font-size:40px;margin:-10px 0 4px 26px;line-height:1}
+/* end card */
+#end{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%)}
+#end .ring{position:absolute;width:1500px;height:1500px;border-radius:50%;border:70px solid rgba(216,200,120,.12);left:-210px;top:260px}
+#end .biglogo{position:absolute;top:210px;left:50%;transform:translateX(-50%);width:640px;filter:drop-shadow(0 16px 36px rgba(0,0,0,.45))}
+#end .lot{position:absolute;top:760px;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:96px;letter-spacing:1px}
+#end .loc{position:absolute;top:880px;left:0;right:0;text-align:center;color:var(--gold);font-weight:800;font-size:62px;letter-spacing:4px}
+#end .wa{position:absolute;top:1080px;left:90px;right:90px;background:var(--yellow);border-radius:40px;padding:42px 30px;text-align:center;
+  box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#end .wa .t{color:var(--navy2);font-weight:800;font-size:54px}
+#end .wa .n{color:var(--navy2);font-weight:900;font-size:118px;letter-spacing:2px;margin-top:6px}
+</style></head>
+<body>
+<div class="frame" id="title">
+  <img class="logo" src="jubimas_logo.png">
+  <div class="box"><span class="kicker">5 LANGKAH</span><h1>KE RUMAH<br>PERTAMA</h1></div>
+</div>
+<div class="frame" id="steps">
+  <img class="logo" src="jubimas_logo.png">
+  <div class="panel">
+    <div class="row"><div class="num">1</div><div class="lbl">Pilih Unit</div></div>
+    <div class="row"><div class="num">2</div><div class="lbl">Pembiayaan</div></div>
+    <div class="row"><div class="num">3</div><div class="lbl">SPA</div></div>
+    <div class="row"><div class="num">4</div><div class="lbl">Peguam</div></div>
+    <div class="row last"><div class="num">5</div><div class="lbl">Kunci 🔑</div></div>
+  </div>
+</div>
+<div class="frame" id="end">
+  <div class="ring"></div>
+  <img class="biglogo" src="jubimas_logo.png">
+  <div class="lot">LOT 52480</div>
+  <div class="loc">KIJAL, KEMAMAN</div>
+  <div class="wa"><div class="t">WhatsApp Admin Jubimas</div><div class="n">012-332 6875</div></div>
+</div>
+<script>const q=new URLSearchParams(location.search);document.body.dataset.card=q.get('card')||'title';if(q.get('bg'))document.body.classList.add('bg')</script>
+</body></html>
