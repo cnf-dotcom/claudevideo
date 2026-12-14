@@ -9,8 +9,9 @@ const theme = process.argv[3] || '';  // '', 'a' or 'b'
   await p.goto('file://' + path.resolve(__dirname, 'slides.html') + (theme ? '#' + theme : ''));
   await p.evaluate(() => document.fonts.load('900 40px Poppins').then(() => document.fonts.load('900 40px Montserrat')));
   await p.evaluate(() => document.fonts.ready);
+  await p.waitForFunction(() => [...document.images].every(i => i.complete));
   const FPS = 30, N = 48;
-  for (let s = 0; s < 6; s++) {
+  for (let s = 0; s < 7; s++) {
     await p.evaluate(n => show(n), s);
     for (let f = 0; f < N; f++) {
       await p.evaluate(ms => seek(ms), (f * 1000) / FPS);
