@@ -1,0 +1,572 @@
+[
+ {
+  "text": "Takut",
+  "start": 0.0,
+  "end": 0.32
+ },
+ {
+  "text": "nak",
+  "start": 0.4,
+  "end": 0.48
+ },
+ {
+  "text": "beli",
+  "start": 0.56,
+  "end": 0.68
+ },
+ {
+  "text": "rumah",
+  "start": 0.72,
+  "end": 0.92
+ },
+ {
+  "text": "pertama?",
+  "start": 0.96,
+  "end": 1.72
+ },
+ {
+  "text": "Jom,",
+  "start": 2.0,
+  "end": 2.56
+ },
+ {
+  "text": "saya",
+  "start": 2.6,
+  "end": 2.8
+ },
+ {
+  "text": "tunjuk",
+  "start": 2.88,
+  "end": 3.2
+ },
+ {
+  "text": "lima",
+  "start": 3.28,
+  "end": 3.52
+ },
+ {
+  "text": "langkah",
+  "start": 3.64,
+  "end": 4.0
+ },
+ {
+  "text": "supaya",
+  "start": 4.08,
+  "end": 4.4
+ },
+ {
+  "text": "anda",
+  "start": 4.52,
+  "end": 4.64
+ },
+ {
+  "text": "tahu",
+  "start": 4.72,
+  "end": 5.04
+ },
+ {
+  "text": "nak",
+  "start": 5.2,
+  "end": 5.36
+ },
+ {
+  "text": "mula",
+  "start": 5.44,
+  "end": 5.76
+ },
+ {
+  "text": "dari",
+  "start": 5.813,
+  "end": 5.92
+ },
+ {
+  "text": "mana.",
+  "start": 6.0,
+  "end": 6.32
+ },
+ {
+  "text": "Langkah",
+  "start": 7.44,
+  "end": 7.68
+ },
+ {
+  "text": "pertama,",
+  "start": 7.76,
+  "end": 8.44
+ },
+ {
+  "text": "pilih",
+  "start": 8.64,
+  "end": 8.96
+ },
+ {
+  "text": "unit.",
+  "start": 9.04,
+  "end": 9.44
+ },
+ {
+  "text": "Tengok",
+  "start": 9.84,
+  "end": 10.08
+ },
+ {
+  "text": "rumah",
+  "start": 10.16,
+  "end": 10.4
+ },
+ {
+  "text": "yang",
+  "start": 10.48,
+  "end": 10.56
+ },
+ {
+  "text": "anda",
+  "start": 10.64,
+  "end": 10.72
+ },
+ {
+  "text": "suka",
+  "start": 10.8,
+  "end": 11.2
+ },
+ {
+  "text": "dan",
+  "start": 11.36,
+  "end": 11.52
+ },
+ {
+  "text": "semak",
+  "start": 11.6,
+  "end": 12.0
+ },
+ {
+  "text": "dengan",
+  "start": 12.08,
+  "end": 12.24
+ },
+ {
+  "text": "admin",
+  "start": 12.44,
+  "end": 12.64
+ },
+ {
+  "text": "sama",
+  "start": 12.8,
+  "end": 12.96
+ },
+ {
+  "text": "ada",
+  "start": 13.04,
+  "end": 13.2
+ },
+ {
+  "text": "unit",
+  "start": 13.28,
+  "end": 13.52
+ },
+ {
+  "text": "tu",
+  "start": 13.6,
+  "end": 13.76
+ },
+ {
+  "text": "masih",
+  "start": 13.84,
+  "end": 14.16
+ },
+ {
+  "text": "tersedia.",
+  "start": 14.24,
+  "end": 15.2
+ },
+ {
+  "text": "Langkah",
+  "start": 15.76,
+  "end": 16.0
+ },
+ {
+  "text": "kedua,",
+  "start": 16.08,
+  "end": 16.72
+ },
+ {
+  "text": "mohon",
+  "start": 16.96,
+  "end": 17.28
+ },
+ {
+  "text": "pembiayaan",
+  "start": 17.36,
+  "end": 17.92
+ },
+ {
+  "text": "dengan",
+  "start": 18.0,
+  "end": 18.24
+ },
+ {
+  "text": "bank",
+  "start": 18.32,
+  "end": 18.64
+ },
+ {
+  "text": "atau",
+  "start": 18.72,
+  "end": 19.04
+ },
+ {
+  "text": "LPPSA",
+  "start": 19.12,
+  "end": 20.08
+ },
+ {
+  "text": "jika",
+  "start": 20.32,
+  "end": 20.64
+ },
+ {
+  "text": "anda",
+  "start": 20.72,
+  "end": 20.88
+ },
+ {
+  "text": "layak.",
+  "start": 20.96,
+  "end": 21.48
+ },
+ {
+  "text": "Mereka",
+  "start": 21.68,
+  "end": 22.0
+ },
+ {
+  "text": "akan",
+  "start": 22.12,
+  "end": 22.24
+ },
+ {
+  "text": "semak",
+  "start": 22.32,
+  "end": 22.64
+ },
+ {
+  "text": "gaji",
+  "start": 22.68,
+  "end": 23.04
+ },
+ {
+  "text": "dan",
+  "start": 23.12,
+  "end": 23.2
+ },
+ {
+  "text": "komitmen",
+  "start": 23.28,
+  "end": 23.68
+ },
+ {
+  "text": "anda",
+  "start": 23.76,
+  "end": 24.08
+ },
+ {
+  "text": "sebelum",
+  "start": 24.24,
+  "end": 24.64
+ },
+ {
+  "text": "beri",
+  "start": 24.72,
+  "end": 24.88
+ },
+ {
+  "text": "tawaran.",
+  "start": 24.92,
+  "end": 25.44
+ },
+ {
+  "text": "Langkah",
+  "start": 26.446,
+  "end": 26.56
+ },
+ {
+  "text": "ketiga,",
+  "start": 26.64,
+  "end": 27.12
+ },
+ {
+  "text": "SPA,",
+  "start": 27.6,
+  "end": 28.56
+ },
+ {
+  "text": "iaitu",
+  "start": 28.64,
+  "end": 29.04
+ },
+ {
+  "text": "Perjanjian",
+  "start": 29.2,
+  "end": 29.84
+ },
+ {
+  "text": "Jual",
+  "start": 29.92,
+  "end": 30.16
+ },
+ {
+  "text": "Beli.",
+  "start": 30.24,
+  "end": 30.56
+ },
+ {
+  "text": "Ini",
+  "start": 31.04,
+  "end": 31.2
+ },
+ {
+  "text": "kontrak",
+  "start": 31.28,
+  "end": 31.6
+ },
+ {
+  "text": "rasmi",
+  "start": 31.68,
+  "end": 32.08
+ },
+ {
+  "text": "antara",
+  "start": 32.16,
+  "end": 32.48
+ },
+ {
+  "text": "anda",
+  "start": 32.68,
+  "end": 32.88
+ },
+ {
+  "text": "dengan",
+  "start": 33.04,
+  "end": 33.28
+ },
+ {
+  "text": "pemaju.",
+  "start": 33.32,
+  "end": 34.28
+ },
+ {
+  "text": "Langkah",
+  "start": 34.926,
+  "end": 35.04
+ },
+ {
+  "text": "keempat,",
+  "start": 35.12,
+  "end": 35.6
+ },
+ {
+  "text": "urusan",
+  "start": 36.0,
+  "end": 36.48
+ },
+ {
+  "text": "dengan",
+  "start": 36.56,
+  "end": 36.72
+ },
+ {
+  "text": "peguam.",
+  "start": 36.8,
+  "end": 37.28
+ },
+ {
+  "text": "Peguam",
+  "start": 37.76,
+  "end": 38.08
+ },
+ {
+  "text": "akan",
+  "start": 38.16,
+  "end": 38.32
+ },
+ {
+  "text": "bantu",
+  "start": 38.48,
+  "end": 38.8
+ },
+ {
+  "text": "uruskan",
+  "start": 38.88,
+  "end": 39.28
+ },
+ {
+  "text": "dokumen",
+  "start": 39.333,
+  "end": 39.68
+ },
+ {
+  "text": "SPA",
+  "start": 39.76,
+  "end": 40.32
+ },
+ {
+  "text": "dan",
+  "start": 40.48,
+  "end": 40.56
+ },
+ {
+  "text": "perjanjian",
+  "start": 40.64,
+  "end": 41.2
+ },
+ {
+  "text": "pembiayaan.",
+  "start": 41.28,
+  "end": 42.4
+ },
+ {
+  "text": "Dan",
+  "start": 42.88,
+  "end": 42.96
+ },
+ {
+  "text": "langkah",
+  "start": 43.04,
+  "end": 43.36
+ },
+ {
+  "text": "kelima,",
+  "start": 43.44,
+  "end": 44.0
+ },
+ {
+  "text": "yang",
+  "start": 44.16,
+  "end": 44.32
+ },
+ {
+  "text": "paling",
+  "start": 44.48,
+  "end": 44.8
+ },
+ {
+  "text": "best…",
+  "start": 44.88,
+  "end": 45.6
+ },
+ {
+  "text": "ambil",
+  "start": 45.68,
+  "end": 46.0
+ },
+ {
+  "text": "kunci",
+  "start": 46.08,
+  "end": 46.32
+ },
+ {
+  "text": "rumah!",
+  "start": 46.44,
+  "end": 46.88
+ },
+ {
+  "text": "Nak",
+  "start": 47.68,
+  "end": 47.76
+ },
+ {
+  "text": "kami",
+  "start": 47.84,
+  "end": 48.0
+ },
+ {
+  "text": "bantu",
+  "start": 48.08,
+  "end": 48.32
+ },
+ {
+  "text": "dari",
+  "start": 48.36,
+  "end": 48.48
+ },
+ {
+  "text": "awal?",
+  "start": 48.56,
+  "end": 49.12
+ },
+ {
+  "text": "Jom",
+  "start": 49.36,
+  "end": 49.52
+ },
+ {
+  "text": "tengok",
+  "start": 49.6,
+  "end": 49.84
+ },
+ {
+  "text": "Lot",
+  "start": 49.92,
+  "end": 50.16
+ },
+ {
+  "text": "lima",
+  "start": 50.24,
+  "end": 50.48
+ },
+ {
+  "text": "dua",
+  "start": 50.56,
+  "end": 50.8
+ },
+ {
+  "text": "empat",
+  "start": 50.88,
+  "end": 51.0
+ },
+ {
+  "text": "lapan",
+  "start": 51.04,
+  "end": 51.28
+ },
+ {
+  "text": "kosong",
+  "start": 51.36,
+  "end": 51.68
+ },
+ {
+  "text": "di",
+  "start": 51.84,
+  "end": 51.92
+ },
+ {
+  "text": "Kijal,",
+  "start": 52.0,
+  "end": 52.44
+ },
+ {
+  "text": "Kemaman.",
+  "start": 52.48,
+  "end": 53.28
+ },
+ {
+  "text": "WhatsApp",
+  "start": 53.52,
+  "end": 53.76
+ },
+ {
+  "text": "je",
+  "start": 53.84,
+  "end": 53.92
+ },
+ {
+  "text": "admin",
+  "start": 54.04,
+  "end": 54.16
+ },
+ {
+  "text": "Jubimas.",
+  "start": 54.24,
+  "end": 55.04
+ }
+]
