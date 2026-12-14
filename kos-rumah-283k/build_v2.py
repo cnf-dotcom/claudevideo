@@ -20,7 +20,7 @@ R = r"{\c&HFFFFFF&}"
 # (number of spoken words, on-screen text) — numbers shown as written, not as spoken
 CH = [(4,"Ramai ingat beli rumah"),
 (6,f"{G}RM283K{R},"),(9,f"kos dia pun {G}RM283K{R}."),(4,"Sebenarnya, ada kos lain"),(4,"yang orang jarang cerita."),
-(2,f"{G}Satu:{R} deposit."),(4,"Biasanya bank bagi loan"),(4,f"sampai {G}90%{R},"),(6,f"jadi {G}10%{R} kena bayar sendiri,"),
+(2,f"{G}Satu:{R} deposit."),(4,"Biasanya bank bagi loan"),(4,f"sampai {G}90%{R},"),(6,f"Kalau loan lulus {G}90%{R}, baki {G}10%{R} tu kita bayar sendiri."),
 (9,"kecuali skim tertentu macam LPPSA."),(6,f"{G}Dua:{R} kos guaman dan duti setem."),(5,"Ada untuk perjanjian jual beli,"),
 (4,"ada untuk perjanjian loan."),(3,"Pembeli rumah pertama"),(4,"mungkin layak dapat pengecualian."),(3,"Tanya peguam anda."),
 (4,f"{G}Tiga:{R} lepas dapat kunci."),(4,"Deposit air dan elektrik,"),(2,"insurans rumah,"),(3,"langsir, kipas, dapur."),
