@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<style>
+  @font-face{font-family:M;font-weight:600;src:url(fonts/Montserrat-600.ttf)}
+  @font-face{font-family:M;font-weight:700;src:url(fonts/Montserrat-700.ttf)}
+  @font-face{font-family:M;font-weight:800;src:url(fonts/Montserrat-800.ttf)}
+  @font-face{font-family:M;font-weight:900;src:url(fonts/Montserrat-900.ttf)}
+  :root{--navy:#14206b;--blue:#2236a3;--gold:#ffd23f;--gold2:#ffb800;--ink:#0d1440}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:M,sans-serif;color:#fff}
+  .sc{position:absolute;inset:0;overflow:hidden;opacity:0}
+  .ph{position:absolute;inset:-2px;background-size:cover;background-position:center;will-change:transform}
+  .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,40,.55) 0%,rgba(5,10,40,0) 22%,rgba(5,10,40,0) 45%,rgba(5,10,40,.85) 78%,rgba(5,10,40,.95) 100%)}
+  .blur{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(38px) brightness(.55) saturate(1.2)}
+  .x{position:absolute;opacity:0;will-change:transform,opacity}
+  .tag{display:inline-block;font-weight:800;font-size:34px;letter-spacing:5px;text-transform:uppercase;padding:14px 30px;border-radius:999px;background:var(--gold);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .h{font-weight:900;line-height:1.02;letter-spacing:-2px;text-shadow:0 6px 28px rgba(0,0,0,.55)}
+  .gold{color:var(--gold)}
+  .sub{font-weight:700;font-size:42px;color:#e8ecff;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+  .lab{left:72px;right:150px}
+  .hl{background:var(--gold);color:var(--ink);padding:0 22px;border-radius:18px;text-shadow:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .logo{position:absolute;top:150px;right:56px;width:190px;z-index:50;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+  .pricebadge{position:absolute;top:166px;left:60px;z-index:50;background:rgba(10,18,70,.82);border:3px solid var(--gold);border-radius:22px;padding:10px 24px;font-weight:700;font-size:28px;line-height:1.1;opacity:0}
+  .pricebadge b{display:block;font-size:52px;font-weight:900;color:var(--gold);letter-spacing:-1px}
+  .panel{position:absolute;left:0;right:0;overflow:hidden}
+  .panel .ph{inset:0}
+  .flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:60;pointer-events:none}
+  .card{position:absolute;left:40px;right:40px;border-radius:40px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);border:6px solid rgba(255,255,255,.9)}
+  .card .ph{inset:0}
+  .icons{display:flex;gap:22px;justify-content:center}
+  .ic{background:#fff;color:var(--ink);border-radius:28px;padding:22px 26px;text-align:center;min-width:286px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .ic .e{font-size:58px;line-height:1}
+  .ic .t{font-weight:900;font-size:40px;margin-top:8px}
+  .ic .s{font-weight:700;font-size:26px;color:#4a5280;letter-spacing:1px;text-transform:uppercase}
+  .big3{font-weight:900;font-size:420px;line-height:.8;color:var(--gold);letter-spacing:-20px;text-shadow:0 12px 40px rgba(0,0,0,.5)}
+  .stamp{border:14px solid var(--gold);border-radius:44px;padding:40px 30px 46px;text-align:center;background:rgba(10,18,70,.72);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .pin{font-size:200px;line-height:1;filter:drop-shadow(0 20px 20px rgba(0,0,0,.5))}
+  .chip{display:inline-block;background:#fff;color:var(--ink);font-weight:800;font-size:36px;padding:16px 28px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+  .phone{display:inline-block;background:var(--gold);color:var(--ink);font-weight:900;font-size:86px;padding:22px 54px;border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.45);letter-spacing:-1px}
+  .endbg{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 0%,#3348c4 0%,#1a2785 45%,#0b1250 100%)}
+  .ray{position:absolute;left:50%;top:38%;width:2400px;height:2400px;margin:-1200px 0 0 -1200px;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 8deg,rgba(255,255,255,0) 8deg 20deg);border-radius:50%}
+</style></head><body>
+
+<!-- S0 HOOK 0-4 -->
+<section class="sc" id="s0" data-t="0" data-d="4">
+  <div class="ph" style="background-image:url(assets/hd/10.jpg);background-position:38% 50%" data-kb="1.18,1.02,-30,10"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(5,10,40,.88) 0%,rgba(5,10,40,.7) 38%,rgba(5,10,40,0) 58%,rgba(5,10,40,0) 85%,rgba(5,10,40,.5) 100%)"></div>
+  <div class="x" style="left:72px;top:330px" data-in=".15" data-a="pop"><span class="tag">🏡 Rumah Baru Dijual</span></div>
+  <div class="x h" style="left:72px;top:440px;font-size:112px;white-space:nowrap" data-in=".35" data-a="up">RUMAH TERES</div>
+  <div class="x h gold" style="left:72px;top:560px;font-size:150px;white-space:nowrap" data-in=".6" data-a="up">1 TINGKAT</div>
+  <div class="x" style="left:72px;top:750px" data-in="1.0" data-a="left"><span class="chip" style="font-size:44px;padding:18px 34px">📍 Kijal, Kemaman</span></div>
+</section>
+
+<!-- S1 PRICE 4-8 -->
+<section class="sc" id="s1" data-t="4" data-d="4">
+  <div class="blur" style="background-image:url(assets/hd/11.jpg)"></div>
+  <div class="x" style="left:0;right:0;top:330px;text-align:center" data-in="0" data-a="up"><span class="sub" style="font-size:52px;letter-spacing:3px">HARGA BERMULA</span></div>
+  <div class="x h gold" style="left:0;right:0;top:400px;text-align:center;font-size:250px;letter-spacing:-8px" data-in=".05" data-a="slam">RM283K</div>
+  <div class="x" style="left:0;right:0;top:665px;text-align:center" data-in=".45" data-a="pop"><span class="hl h" style="font-size:78px;display:inline-block;padding:6px 36px;transform:rotate(-3deg)">SAHAJA!</span></div>
+  <div class="card x" style="top:820px;height:760px" data-in=".25" data-a="up"><div class="ph" style="background-image:url(assets/hd/11.jpg)" data-kb="1.0,1.12,0,0"></div></div>
+  <div class="x icons" style="left:0;right:0;top:1610px" data-in=".8" data-a="up">
+    <div class="ic"><div class="e">🛏️</div><div class="t">3 Bilik</div><div class="s">Tidur</div></div>
+    <div class="ic"><div class="e">🛁</div><div class="t">2 Bilik</div><div class="s">Air</div></div>
+    <div class="ic"><div class="e">📜</div><div class="t">Freehold</div><div class="s">Hak milik kekal</div></div>
+  </div>
+</section>
+
+<!-- S2 PORCH 8-10 -->
+<section class="sc" id="s2" data-t="8" data-d="2">
+  <div class="ph" style="background-image:url(assets/hd/1.jpg)" data-kb="1.0,1.12,0,-20"></div>
+  <div class="shade"></div>
+  <div class="x" style="left:72px;top:1130px" data-in=".1" data-a="pop"><span class="tag">Luar Rumah</span></div>
+  <div class="x h lab" style="top:1240px;font-size:112px" data-in=".2" data-a="up">Porch kereta<br><span class="gold">luas</span></div>
+  <div class="x sub lab" style="top:1480px" data-in=".45" data-a="left">✔ Lantai porch bercorak cantik</div>
+</section>
+
+<!-- S3 HALL 10-12 -->
+<section class="sc" id="s3" data-t="10" data-d="2">
+  <div class="ph" style="background-image:url(assets/hd/2.jpg)" data-kb="1.02,1.16,0,0"></div>
+  <div class="shade"></div>
+  <div class="x" style="left:72px;top:1130px" data-in=".1" data-a="pop"><span class="tag">Dalam Rumah</span></div>
+  <div class="x h lab" style="top:1240px;font-size:112px" data-in=".2" data-a="up">Ruang tamu<br><span class="gold">luas &amp; terang</span></div>
+  <div class="x sub lab" style="top:1480px" data-in=".45" data-a="left">✔ Lantai berjubin penuh</div>
+</section>
+
+<!-- S4 BEDROOM 12-14 -->
+<section class="sc" id="s4" data-t="12" data-d="2">
+  <div class="ph" style="background-image:url(assets/hd/5.jpg);background-position:42% 50%" data-kb="1.12,1.0,25,-10"></div>
+  <div class="shade"></div>
+  <div class="x big3" style="left:60px;top:1080px" data-in=".05" data-a="slam">3</div>
+  <div class="x h" style="left:400px;top:1170px;font-size:104px" data-in=".25" data-a="left">BILIK<br><span class="gold">TIDUR</span></div>
+  <div class="x sub lab" style="top:1480px" data-in=".5" data-a="up">✔ Tingkap besar, cahaya semula jadi</div>
+</section>
+
+<!-- S5 BEDROOMS SPLIT 14-16 -->
+<section class="sc" id="s5" data-t="14" data-d="2">
+  <div class="panel x" style="top:0;height:958px" data-in="0" data-a="fromleft"><div class="ph" style="background-image:url(assets/hd/9.jpg);background-position:50% 55%" data-kb="1.0,1.1,0,0"></div></div>
+  <div class="panel x" style="top:962px;height:958px" data-in=".12" data-a="fromright"><div class="ph" style="background-image:url(assets/hd/6.jpg);background-position:50% 60%" data-kb="1.1,1.0,0,0"></div></div>
+  <div class="x" style="left:0;right:0;top:880px;text-align:center;z-index:5" data-in=".35" data-a="pop"><span class="tag" style="font-size:44px;padding:18px 40px">Bilik selesa untuk keluarga</span></div>
+</section>
+
+<!-- S6 KITCHEN 16-18 -->
+<section class="sc" id="s6" data-t="16" data-d="2">
+  <div class="ph" style="background-image:url(assets/hd/7.jpg);background-position:58% 50%" data-kb="1.0,1.12,-20,0"></div>
+  <div class="shade"></div>
+  <div class="x" style="left:72px;top:1130px" data-in=".1" data-a="pop"><span class="tag">Dapur</span></div>
+  <div class="x h lab" style="top:1240px;font-size:104px" data-in=".2" data-a="up">Kaunter &amp; sinki<br><span class="gold">siap dipasang</span></div>
+  <div class="x sub lab" style="top:1480px" data-in=".45" data-a="left">✔ Jubin hiasan moden</div>
+</section>
+
+<!-- S7 BATHROOMS 18-20 -->
+<section class="sc" id="s7" data-t="18" data-d="2">
+  <div class="panel x" style="top:0;height:958px;left:0;right:0" data-in="0" data-a="fromleft"><div class="ph" style="background-image:url(assets/hd/3.jpg);background-position:50% 62%" data-kb="1.0,1.1,0,0"></div></div>
+  <div class="panel x" style="top:962px;height:958px" data-in=".12" data-a="fromright"><div class="ph" style="background-image:url(assets/hd/4.jpg);background-position:50% 62%" data-kb="1.1,1.0,0,0"></div></div>
+  <div class="x" style="left:0;right:0;top:800px;text-align:center;z-index:5" data-in=".3" data-a="slam"><span class="h" style="font-size:150px;background:var(--gold);color:var(--ink);padding:4px 44px;border-radius:30px;text-shadow:none;box-shadow:0 16px 40px rgba(0,0,0,.45)">2 BILIK AIR</span></div>
+</section>
+
+<!-- S8 BACK 20-22 -->
+<section class="sc" id="s8" data-t="20" data-d="2">
+  <div class="ph" style="background-image:url(assets/hd/8.jpg);background-position:45% 50%" data-kb="1.14,1.02,0,20"></div>
+  <div class="shade"></div>
+  <div class="x" style="left:72px;top:1130px" data-in=".1" data-a="pop"><span class="tag">Persekitaran</span></div>
+  <div class="x h lab" style="top:1240px;font-size:112px" data-in=".2" data-a="up">Hijau &amp;<br><span class="gold">tenang</span> 🌴</div>
+  <div class="x sub lab" style="top:1480px" data-in=".45" data-a="left">✔ Kawasan perumahan yang damai</div>
+</section>
+
+<!-- S9 FREEHOLD 22-24 -->
+<section class="sc" id="s9" data-t="22" data-d="2">
+  <div class="blur" style="background-image:url(assets/hd/10.jpg);filter:blur(26px) brightness(.5) saturate(1.2)"></div>
+  <div class="x" style="left:110px;right:110px;top:640px" data-in=".05" data-a="stamp">
+    <div class="stamp">
+      <div style="font-size:120px;line-height:1">📜</div>
+      <div class="h gold" style="font-size:124px;margin-top:20px;letter-spacing:-4px">FREEHOLD</div>
+      <div class="h" style="font-size:74px;margin-top:14px;letter-spacing:0">Hak Milik Kekal</div>
+    </div>
+  </div>
+  <div class="x sub" style="left:0;right:0;top:1300px;text-align:center;font-size:46px" data-in=".6" data-a="up">Pelaburan untuk generasi akan datang</div>
+</section>
+
+<!-- S10 LOCATION 24-26 -->
+<section class="sc" id="s10" data-t="24" data-d="2">
+  <div class="ph" style="background-image:url(assets/hd/8.jpg);background-position:45% 30%;filter:brightness(.55) saturate(1.2)" data-kb="1.25,1.1,0,0"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(5,10,40,.4) 0%,rgba(5,10,40,0) 30%,rgba(5,10,40,.6) 70%,rgba(5,10,40,.95) 100%)"></div>
+  <div class="x pin" style="left:0;right:0;top:470px;text-align:center" data-in="0" data-a="drop">📍</div>
+  <div class="x h" style="left:0;right:0;top:730px;text-align:center;font-size:120px" data-in=".15" data-a="slam">LOKASI<br><span class="gold">STRATEGIK!</span></div>
+  <div class="x" style="left:0;right:0;top:1020px;text-align:center" data-in=".4" data-a="up"><span class="chip" style="font-size:54px;padding:22px 44px">Kijal, Kemaman</span></div>
+  <div class="x sub" style="left:0;right:0;top:1160px;text-align:center;font-size:46px" data-in=".55" data-a="up">Terengganu</div>
+</section>
+
+<!-- S11 CTA 26-32 -->
+<section class="sc" id="s11" data-t="26" data-d="6.3">
+  <div class="endbg"></div><div class="ray" id="ray"></div>
+  <img class="x" src="assets/jubimas_logo.png" style="left:290px;width:500px;top:200px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45))" data-in="0" data-a="pop">
+  <div class="x h" style="left:0;right:0;top:560px;text-align:center;font-size:68px;white-space:nowrap;letter-spacing:-1px" data-in=".15" data-a="up">RUMAH TERES 1 TINGKAT</div>
+  <div class="x sub" style="left:0;right:0;top:660px;text-align:center;font-size:42px" data-in=".25" data-a="up">📍 Kijal, Kemaman, Terengganu</div>
+  <div class="card x" style="top:750px;height:510px;left:110px;right:110px" data-in=".35" data-a="up"><div class="ph" style="background-image:url(assets/hd/11.jpg)" data-kb="1.0,1.1,0,0"></div></div>
+  <div class="x" style="left:0;right:0;top:1300px;text-align:center" data-in=".55" data-a="up"><span class="sub" style="font-size:44px">Harga bermula</span> <span class="h gold" style="font-size:116px;letter-spacing:-4px">RM283K</span></div>
+  <div class="x" style="left:0;right:0;top:1440px;text-align:center;display:flex;gap:16px;justify-content:center" data-in=".75" data-a="up">
+    <span class="chip">🛏️ 3 Bilik</span><span class="chip">🛁 2 Bilik Air</span><span class="chip">📜 Freehold</span>
+  </div>
+  <div class="x" style="left:0;right:0;top:1560px;text-align:center" data-in=".95" data-a="slam" id="phone"><span class="phone">📞 012-332 6875</span></div>
+  <div class="x sub" style="left:0;right:0;top:1715px;text-align:center;font-size:44px;color:var(--gold)" data-in="1.2" data-a="up">Hubungi kami sekarang!</div>
+</section>
+
+<img class="logo" id="logo" src="assets/jubimas_logo.png">
+<div class="pricebadge" id="badge">Dari<b>RM283K</b></div>
+<div class="flash" id="flash"></div>
+
+<script>
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const eOut=p=>1-Math.pow(1-p,3);
+const eBack=p=>{const c=1.9;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
+const eInOut=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const TR=0.28;                       // scene transition length
+const scenes=[...document.querySelectorAll('.sc')].map(el=>({el,t:+el.dataset.t,d:+el.dataset.d,
+  kb:[...el.querySelectorAll('[data-kb]')].map(k=>({k,v:k.dataset.kb.split(',').map(Number)})),
+  xs:[...el.querySelectorAll('.x')].map(x=>({x,i:+x.dataset.in,a:x.dataset.a}))}));
+function anim(a,p){                  // returns [opacity, transform]
+  switch(a){
+    case 'up':  {const e=eOut(p);return [clamp(p*2.2),`translateY(${(1-e)*80}px)`];}
+    case 'left':{const e=eOut(p);return [clamp(p*2.2),`translateX(${(1-e)*-120}px)`];}
+    case 'pop': {const e=eBack(p);return [clamp(p*3),`scale(${.5+.5*e})`];}
+    case 'slam':{const e=eBack(clamp(p*1.25));return [clamp(p*4),`scale(${2.2-1.2*e})`];}
+    case 'stamp':{const e=eBack(clamp(p*1.2));return [clamp(p*4),`scale(${1.8-.8*e}) rotate(${(1-e)*-8-3}deg)`];}
+    case 'drop':{const e=eBack(p);return [clamp(p*3),`translateY(${(1-e)*-300}px)`];}
+    case 'fromleft': {const e=eOut(p);return [1,`translateX(${(1-e)*-1080}px)`];}
+    case 'fromright':{const e=eOut(p);return [1,`translateX(${(1-e)*1080}px)`];}
+  }
+}
+function render(t){
+  scenes.forEach((s,i)=>{
+    const L=t-s.t, next=scenes[i+1];
+    const vis=L>=0 && (!next || t<next.t+0.8);
+    if(!vis){s.el.style.opacity=0;return;}
+    s.el.style.zIndex=i+1;
+    const pin=clamp(L/TR);
+    s.el.style.opacity=i===0?1:eOut(pin);
+    s.el.style.transform=i===0?'':`scale(${1.08-.08*eOut(pin)})`;
+    s.kb.forEach(({k,v})=>{const p=clamp(L/(s.d+TR));const sc=v[0]+(v[1]-v[0])*p, tx=v[2]*(1-p)+(-v[2])*p*0, ty=v[3]*p;
+      k.style.transform=`translate(${v[2]*(1-p)}px,${ty}px) scale(${sc})`;});
+    s.xs.forEach(({x,i:d,a})=>{const p=clamp((L-d)/0.55);const [o,tr]=anim(a,p);x.style.opacity=o;x.style.transform=tr;});
+  });
+  // CTA extras: rotating rays, phone pulse on the beat
+  const ray=document.getElementById('ray'); ray.style.transform=`rotate(${t*6}deg)`;
+  const ph=document.getElementById('phone'); if(t>27.5){const b=((t-26)%0.5)/0.5;ph.style.transform=`scale(${1+0.045*Math.exp(-b*6)})`;}
+  // persistent logo + price badge
+  const logo=document.getElementById('logo'); logo.style.opacity=t<0.2?t/0.2:(t>26?clamp(1-(t-26)/0.25):1);
+  const badge=document.getElementById('badge'); const bp=clamp((t-8.2)/0.4);
+  badge.style.opacity=t>26?clamp(1-(t-26)/0.25):bp; badge.style.transform=`translateX(${(1-eOut(bp))*-60}px)`;
+  // white flash on the drops
+  const f=document.getElementById('flash'); let fo=0;
+  for(const d of [4,24]){const q=t-d; if(q>=-0.04&&q<0.35) fo=Math.max(fo,q<0?(q+0.04)/0.04*0.9:0.9*(1-q/0.35));}
+  f.style.opacity=fo;
+}
+window.render=render;
+</script>
+</body></html>
