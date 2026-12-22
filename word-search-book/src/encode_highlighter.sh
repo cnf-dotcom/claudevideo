@@ -1,0 +1,1 @@
+ffmpeg -v error -y -framerate 30 -i frames2/f%04d.jpg -vf "format=gbrp,colorchannelmixer=gg=0.975,vignette=PI/11,noise=alls=2:allf=t,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -crf 19 -preset medium -movflags +faststart "$1"
