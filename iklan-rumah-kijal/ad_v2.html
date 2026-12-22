@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<style>
+  @font-face{font-family:P;font-weight:600;src:url(fonts/playfair-display-latin-600-normal.woff2)}
+  @font-face{font-family:P;font-weight:700;src:url(fonts/playfair-display-latin-700-normal.woff2)}
+  @font-face{font-family:P;font-style:italic;font-weight:400;src:url(fonts/playfair-display-latin-400-italic.woff2)}
+  @font-face{font-family:P;font-style:italic;font-weight:500;src:url(fonts/playfair-display-latin-500-italic.woff2)}
+  @font-face{font-family:P;font-style:italic;font-weight:600;src:url(fonts/playfair-display-latin-600-italic.woff2)}
+  @font-face{font-family:M;font-weight:600;src:url(fonts/Montserrat-600.ttf)}
+  @font-face{font-family:M;font-weight:700;src:url(fonts/Montserrat-700.ttf)}
+  @font-face{font-family:M;font-weight:800;src:url(fonts/Montserrat-800.ttf)}
+  @font-face{font-family:I;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
+  @font-face{font-family:I;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2)}
+  @font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+  :root{--navy:#0a1338;--navy2:#131f55;--gold:#e5c584;--gold2:#c39a4f;--cream:#f6efe2}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;width:1080px;height:1920px;overflow:hidden;background:var(--navy);color:#fff;font-family:I,sans-serif}
+  .sc{position:absolute;inset:0;overflow:hidden;opacity:0}
+  .ph{position:absolute;inset:-2px;background-size:cover;background-position:center;will-change:transform;filter:contrast(1.04) saturate(1.06)}
+  .grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,11,38,.55) 0%,rgba(6,11,38,0) 18%,rgba(6,11,38,0) 46%,rgba(6,11,38,.82) 70%,rgba(6,11,38,.96) 100%)}
+  .blur{position:absolute;inset:-80px;background-size:cover;background-position:center;filter:blur(40px) brightness(.42) saturate(1.1)}
+  .x{position:absolute;opacity:0;will-change:transform,opacity}
+  .mask{overflow:hidden;opacity:1;padding-bottom:.08em}
+  .mask>*{display:block;will-change:transform}
+  .serif{font-family:P;font-weight:700;letter-spacing:-.5px;line-height:1.02}
+  .it{font-family:P;font-style:italic;font-weight:500;color:var(--gold)}
+  .goldtxt{background:linear-gradient(180deg,#f8e6b8 0%,#e5c584 45%,#b88d43 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lbl{font-family:M;font-weight:600;font-size:28px;letter-spacing:9px;text-transform:uppercase;color:var(--gold)}
+  .sb{font-family:I;font-weight:400;font-size:36px;color:rgba(255,255,255,.86);letter-spacing:.3px}
+  .rule{height:2px;background:var(--gold);transform-origin:left center}
+  .idx{display:flex;align-items:center;gap:22px}
+  .idx .n{font-family:P;font-style:italic;font-weight:500;font-size:46px;color:var(--gold)}
+  .idx .rule{width:70px}
+  .shadow{text-shadow:0 4px 30px rgba(0,0,0,.45)}
+  svg.ic{stroke:var(--gold);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .frame{position:absolute;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55);outline:2px solid rgba(229,197,132,.55);outline-offset:14px}
+  .frame .ph{inset:0}
+  .feat{display:flex;justify-content:center}
+  .feat>div{width:300px;text-align:center;padding:0 10px}
+  .feat>div+div{border-left:1.5px solid rgba(229,197,132,.45)}
+  .feat .v{font-family:P;font-weight:700;font-size:64px;line-height:1.05;margin-top:12px}
+  .feat .k{font-family:M;font-weight:600;font-size:22px;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.8);margin-top:6px}
+  .panel{position:absolute;left:0;right:0;overflow:hidden}
+  .panel .ph{inset:0}
+  .badge{position:absolute;left:0;right:0;text-align:center;z-index:5}
+  .badge>span{display:inline-block;background:rgba(10,19,56,.9);border:1.5px solid rgba(229,197,132,.75);padding:26px 54px 30px}
+  .ring{position:absolute;border:2px solid var(--gold);border-radius:50%}
+  .chip{display:inline-flex;align-items:center;gap:12px;border:1.5px solid rgba(229,197,132,.6);border-radius:999px;padding:14px 26px;font-family:M;font-weight:600;font-size:26px;letter-spacing:2px;text-transform:uppercase}
+  .chip svg{width:34px;height:34px}
+  .btn{display:inline-flex;align-items:center;gap:22px;background:linear-gradient(180deg,#f1d9a2,#d6b06a);color:var(--navy);font-family:M;font-weight:800;font-size:72px;letter-spacing:1px;padding:24px 56px;border-radius:999px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  .btn svg{width:66px;height:66px;stroke:var(--navy);stroke-width:2.6}
+  /* chrome */
+  #logo{position:absolute;top:150px;left:58px;height:104px;z-index:50;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}
+  #price{position:absolute;top:150px;right:58px;z-index:50;text-align:right;opacity:0;background:rgba(10,19,56,.78);padding:14px 24px 16px;border:1.5px solid rgba(229,197,132,.6)}
+  #price .a{font-family:M;font-weight:600;font-size:20px;letter-spacing:6px;color:rgba(255,255,255,.85)}
+  #price .b{font-family:P;font-weight:700;font-size:52px;line-height:1}
+  #price .rule{margin:8px 0 8px auto;width:100%;transform-origin:right center}
+  .vig{position:absolute;inset:0;z-index:70;pointer-events:none;background:radial-gradient(120% 75% at 50% 45%,rgba(0,0,0,0) 60%,rgba(0,0,0,.38) 100%)}
+  .warm{position:absolute;inset:0;z-index:69;pointer-events:none;background:#ffb25c;mix-blend-mode:soft-light;opacity:.08}
+  .grain{position:absolute;inset:-100px;z-index:71;pointer-events:none;background:url(assets/grain.png);mix-blend-mode:overlay;opacity:.10}
+  #leak{position:absolute;inset:0;z-index:68;pointer-events:none;opacity:0;background:radial-gradient(60% 45% at 80% 20%,rgba(255,214,150,.95),rgba(255,170,90,.35) 45%,rgba(255,170,90,0) 75%);mix-blend-mode:screen}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="i-bed" viewBox="0 0 48 48"><path d="M5 38V11M5 30h38v8M43 30v-5a6 6 0 0 0-6-6H21v11"/><circle cx="13" cy="23" r="4"/></symbol>
+  <symbol id="i-bath" viewBox="0 0 48 48"><path d="M5 24h38v5a11 11 0 0 1-11 11H16A11 11 0 0 1 5 29zM10 24V11a4 4 0 0 1 8 0v1M15 40l-2 4M33 40l2 4"/></symbol>
+  <symbol id="i-deed" viewBox="0 0 48 48"><path d="M12 4h18l8 8v32H12zM30 4v8h8M18 21h14M18 27h14M18 33h8"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 44S38 31 38 19a14 14 0 0 0-28 0c0 12 14 25 14 25z"/><circle cx="24" cy="19" r="5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 48 48"><path d="M15 5l6 10-4.5 4.5a24 24 0 0 0 12 12L33 27l10 6-3 8C25 43 5 23 7 8z"/></symbol>
+</defs></svg>
+
+<!-- S0 OPENING 0-4 -->
+<section class="sc" id="s0" data-t="0" data-d="4">
+  <div class="ph" style="background-image:url(assets/hd/10.jpg);background-position:38% 50%" data-kb="1.16,1.04,-24,0"></div>
+  <div class="grad"></div>
+  <div class="x idx" style="left:72px;top:1130px" data-in=".2" data-a="fade"><span class="rule x" style="position:static;width:70px" data-in=".2" data-a="line"></span><span class="lbl">Dijual · Kijal, Kemaman</span></div>
+  <div class="x mask serif shadow" style="left:68px;top:1190px;font-size:150px" data-in=".4" data-a="mask"><span>Rumah Teres</span></div>
+  <div class="x mask shadow" style="left:68px;top:1350px;font-size:150px;line-height:1.02" data-in=".65" data-a="mask"><span class="it">1 Tingkat</span></div>
+  <div class="x lbl" style="left:72px;top:1555px;color:rgba(255,255,255,.88);font-size:26px;letter-spacing:7px" data-in="1.1" data-a="fade">3 Bilik Tidur&nbsp;&nbsp;·&nbsp;&nbsp;2 Bilik Air&nbsp;&nbsp;·&nbsp;&nbsp;Freehold</div>
+</section>
+
+<!-- S1 PRICE 4-8 -->
+<section class="sc" id="s1" data-t="4" data-d="4">
+  <div class="blur" style="background-image:url(assets/hd/11.jpg)"></div>
+  <div class="x" style="left:0;right:0;top:330px;display:flex;align-items:center;justify-content:center;gap:26px" data-in=".1" data-a="fade">
+    <span class="rule" style="width:90px"></span><span class="lbl" style="font-size:30px">Harga Bermula</span><span class="rule" style="width:90px"></span></div>
+  <div class="x mask" style="left:0;right:0;top:380px;text-align:center" data-in=".2" data-a="mask"><span class="serif goldtxt" style="font-size:220px;letter-spacing:-4px;padding:0 20px">RM283K</span></div>
+  <div class="x" style="left:0;right:0;top:615px;text-align:center" data-in=".55" data-a="fade"><span class="it" style="font-size:66px;color:#fff">sahaja</span></div>
+  <div class="frame x" style="left:70px;right:70px;top:770px;height:700px" data-in=".35" data-a="rise"><div class="ph" style="background-image:url(assets/hd/11.jpg)" data-kb="1.02,1.12,0,0"></div></div>
+  <div class="x feat" style="left:0;right:0;top:1530px" data-in=".8" data-a="fade">
+    <div><svg class="ic" width="64" height="64"><use href="#i-bed"/></svg><div class="v">3</div><div class="k">Bilik Tidur</div></div>
+    <div><svg class="ic" width="64" height="64"><use href="#i-bath"/></svg><div class="v">2</div><div class="k">Bilik Air</div></div>
+    <div><svg class="ic" width="64" height="64"><use href="#i-deed"/></svg><div class="v" style="font-size:54px;margin-top:20px">Freehold</div><div class="k">Hak Milik Kekal</div></div>
+  </div>
+</section>
+
+<!-- room scenes: lower-third with index -->
+<section class="sc" id="s2" data-t="8" data-d="2">
+  <div class="ph" style="background-image:url(assets/hd/1.jpg)" data-kb="1.02,1.12,0,-16"></div><div class="grad"></div>
+  <div class="x idx" style="left:72px;top:1215px" data-in=".15" data-a="fade"><span class="n">01</span><span class="rule x" style="position:static" data-in=".15" data-a="line"></span><span class="lbl">Porch</span></div>
+  <div class="x mask serif shadow" style="left:68px;top:1290px;font-size:108px" data-in=".25" data-a="mask"><span>Porch kereta</span></div>
+  <div class="x mask shadow" style="left:68px;top:1404px;font-size:108px" data-in=".38" data-a="mask"><span class="it">yang luas</span></div>
+  <div class="x sb" style="left:72px;top:1575px" data-in=".6" data-a="fade">Lantai porch bercorak</div>
+</section>
+
+<section class="sc" id="s3" data-t="10" data-d="2">
+  <div class="ph" style="background-image:url(assets/hd/2.jpg)" data-kb="1.04,1.15,0,0"></div><div class="grad"></div>
+  <div class="x idx" style="left:72px;top:1215px" data-in=".15" data-a="fade"><span class="n">02</span><span class="rule x" style="position:static" data-in=".15" data-a="line"></span><span class="lbl">Ruang Tamu</span></div>
+  <div class="x mask serif shadow" style="left:68px;top:1290px;font-size:108px" data-in=".25" data-a="mask"><span>Luas &amp;</span></div>
+  <div class="x mask shadow" style="left:68px;top:1404px;font-size:108px" data-in=".38" data-a="mask"><span class="it">terang</span></div>
+  <div class="x sb" style="left:72px;top:1575px" data-in=".6" data-a="fade">Lantai berjubin sepenuhnya</div>
+</section>
+
+<section class="sc" id="s4" data-t="12" data-d="2">
+  <div class="ph" style="background-image:url(assets/hd/5.jpg);background-position:42% 50%" data-kb="1.13,1.03,20,0"></div><div class="grad"></div>
+  <div class="x idx" style="left:72px;top:1215px" data-in=".15" data-a="fade"><span class="n">03</span><span class="rule x" style="position:static" data-in=".15" data-a="line"></span><span class="lbl">Bilik Tidur</span></div>
+  <div class="x mask serif shadow" style="left:68px;top:1290px;font-size:108px" data-in=".25" data-a="mask"><span>3 Bilik Tidur</span></div>
+  <div class="x mask shadow" style="left:68px;top:1404px;font-size:108px" data-in=".38" data-a="mask"><span class="it">penuh cahaya</span></div>
+  <div class="x sb" style="left:72px;top:1575px" data-in=".6" data-a="fade">Tingkap besar, cahaya semula jadi</div>
+</section>
+
+<section class="sc" id="s5" data-t="14" data-d="2">
+  <div class="panel x" style="top:0;height:956px" data-in="0" data-a="fromleft"><div class="ph" style="background-image:url(assets/hd/9.jpg);background-position:50% 55%" data-kb="1.0,1.08,0,0"></div></div>
+  <div class="panel x" style="top:964px;height:956px" data-in=".1" data-a="fromright"><div class="ph" style="background-image:url(assets/hd/6.jpg);background-position:50% 60%;filter:brightness(1.12) contrast(1.06)" data-kb="1.08,1.0,0,0"></div></div>
+  <div class="x badge" style="top:880px" data-in=".35" data-a="fade"><span><span class="it" style="font-size:58px;color:#fff">Ruang selesa untuk </span><span class="it" style="font-size:58px">seisi keluarga</span></span></div>
+</section>
+
+<section class="sc" id="s6" data-t="16" data-d="2">
+  <div class="ph" style="background-image:url(assets/hd/7.jpg);background-position:58% 50%" data-kb="1.02,1.13,-16,0"></div><div class="grad"></div>
+  <div class="x idx" style="left:72px;top:1215px" data-in=".15" data-a="fade"><span class="n">04</span><span class="rule x" style="position:static" data-in=".15" data-a="line"></span><span class="lbl">Dapur</span></div>
+  <div class="x mask serif shadow" style="left:68px;top:1290px;font-size:108px" data-in=".25" data-a="mask"><span>Kaunter &amp; sinki</span></div>
+  <div class="x mask shadow" style="left:68px;top:1404px;font-size:108px" data-in=".38" data-a="mask"><span class="it">siap dipasang</span></div>
+  <div class="x sb" style="left:72px;top:1575px" data-in=".6" data-a="fade">Jubin hiasan moden</div>
+</section>
+
+<section class="sc" id="s7" data-t="18" data-d="2">
+  <div class="panel x" style="top:0;height:956px" data-in="0" data-a="fromleft"><div class="ph" style="background-image:url(assets/hd/3.jpg);background-position:50% 62%" data-kb="1.0,1.08,0,0"></div></div>
+  <div class="panel x" style="top:964px;height:956px" data-in=".1" data-a="fromright"><div class="ph" style="background-image:url(assets/hd/4.jpg);background-position:50% 62%" data-kb="1.08,1.0,0,0"></div></div>
+  <div class="x badge" style="top:830px" data-in=".35" data-a="fade"><span style="padding:24px 70px 32px">
+    <div class="idx" style="justify-content:center"><span class="n" style="font-size:38px">05</span><span class="rule" style="width:50px"></span><span class="lbl" style="font-size:24px">Bilik Air</span></div>
+    <div class="serif" style="font-size:96px;margin-top:6px">2 Bilik Air</div>
+    <div class="sb" style="font-size:30px;margin-top:6px">Tandas duduk &amp; tandas cangkung</div></span></div>
+</section>
+
+<section class="sc" id="s8" data-t="20" data-d="2">
+  <div class="ph" style="background-image:url(assets/hd/8.jpg);background-position:45% 50%" data-kb="1.14,1.04,0,14"></div><div class="grad"></div>
+  <div class="x idx" style="left:72px;top:1215px" data-in=".15" data-a="fade"><span class="n">06</span><span class="rule x" style="position:static" data-in=".15" data-a="line"></span><span class="lbl">Persekitaran</span></div>
+  <div class="x mask serif shadow" style="left:68px;top:1290px;font-size:108px" data-in=".25" data-a="mask"><span>Hijau &amp;</span></div>
+  <div class="x mask shadow" style="left:68px;top:1404px;font-size:108px" data-in=".38" data-a="mask"><span class="it">tenang</span></div>
+  <div class="x sb" style="left:72px;top:1575px" data-in=".6" data-a="fade">Kawasan perumahan yang damai</div>
+</section>
+
+<!-- S9 FREEHOLD 22-24 -->
+<section class="sc" id="s9" data-t="22" data-d="2">
+  <div class="blur" style="background-image:url(assets/hd/10.jpg)"></div>
+  <div class="x" style="left:410px;top:520px;width:260px;height:260px" data-in="0" data-a="scale">
+    <div class="ring" style="inset:0"></div><div class="ring" style="inset:14px;opacity:.5"></div>
+    <svg class="ic" style="position:absolute;left:75px;top:70px" width="110" height="120"><use href="#i-deed"/></svg></div>
+  <div class="x mask" style="left:0;right:0;top:830px;text-align:center" data-in=".2" data-a="mask"><span class="it goldtxt" style="font-size:180px;padding:0 30px">Freehold</span></div>
+  <div class="x" style="left:0;right:0;top:1080px;display:flex;justify-content:center;align-items:center;gap:26px" data-in=".45" data-a="fade"><span class="rule" style="width:80px"></span><span class="lbl" style="font-size:36px;color:#fff">Hak Milik Kekal</span><span class="rule" style="width:80px"></span></div>
+  <div class="x sb" style="left:0;right:0;top:1170px;text-align:center" data-in=".65" data-a="fade">Pelaburan untuk generasi akan datang</div>
+</section>
+
+<!-- S10 LOCATION 24-26 -->
+<section class="sc" id="s10" data-t="24" data-d="2">
+  <div class="ph" style="background-image:url(assets/hd/8.jpg);background-position:45% 30%;filter:brightness(.5) saturate(1.1)" data-kb="1.22,1.1,0,0"></div>
+  <div class="grad" style="background:linear-gradient(180deg,rgba(6,11,38,.3),rgba(6,11,38,.15) 30%,rgba(6,11,38,.85) 75%,rgba(6,11,38,.97))"></div>
+  <div class="x" style="left:440px;top:520px;width:200px;height:200px" data-in="0" data-a="drop">
+    <div class="ring pulse" style="inset:40px"></div><div class="ring pulse" style="inset:40px"></div>
+    <svg class="ic" style="position:absolute;left:40px;top:28px;stroke-width:2.4" width="120" height="130"><use href="#i-pin"/></svg></div>
+  <div class="x mask serif shadow" style="left:0;right:0;top:770px;text-align:center;font-size:140px" data-in=".15" data-a="mask"><span>Lokasi</span></div>
+  <div class="x mask shadow" style="left:0;right:0;top:920px;text-align:center;font-size:140px" data-in=".3" data-a="mask"><span class="it">Strategik</span></div>
+  <div class="x" style="left:0;right:0;top:1140px;display:flex;justify-content:center;align-items:center;gap:26px" data-in=".55" data-a="fade"><span class="rule" style="width:60px"></span><span class="lbl" style="font-size:32px;color:#fff">Kijal · Kemaman · Terengganu</span><span class="rule" style="width:60px"></span></div>
+</section>
+
+<!-- S11 CTA 26-32 -->
+<section class="sc" id="s11" data-t="26" data-d="6.3">
+  <div class="blur" style="background-image:url(assets/hd/11.jpg);filter:blur(36px) brightness(.32) saturate(1.1)"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 30%,rgba(40,60,160,.35),rgba(10,19,56,0) 70%)"></div>
+  <img class="x" src="assets/jubimas_logo.png" style="left:370px;width:340px;top:170px;filter:drop-shadow(0 12px 26px rgba(0,0,0,.5))" data-in="0" data-a="scale">
+  <div class="x mask serif" style="left:0;right:0;top:420px;text-align:center;font-size:82px" data-in=".15" data-a="mask"><span>Rumah Teres <span class="it">1 Tingkat</span></span></div>
+  <div class="x" style="left:0;right:0;top:530px;display:flex;justify-content:center;align-items:center;gap:14px" data-in=".3" data-a="fade"><svg class="ic" width="38" height="38"><use href="#i-pin"/></svg><span class="lbl" style="color:#fff;font-size:26px;letter-spacing:7px">Kijal, Kemaman, Terengganu</span></div>
+  <div class="frame x" style="left:130px;right:130px;top:620px;height:440px" data-in=".35" data-a="rise"><div class="ph" style="background-image:url(assets/hd/11.jpg)" data-kb="1.0,1.1,0,0"></div></div>
+  <div class="x" style="left:0;right:0;top:1110px;text-align:center" data-in=".55" data-a="fade"><span class="lbl" style="font-size:26px">Harga bermula</span></div>
+  <div class="x mask" style="left:0;right:0;top:1150px;text-align:center" data-in=".6" data-a="mask"><span class="serif goldtxt" style="font-size:130px;letter-spacing:-2px;padding:0 20px">RM283K</span></div>
+  <div class="x" style="left:0;right:0;top:1320px;display:flex;justify-content:center;gap:16px" data-in=".8" data-a="fade">
+    <span class="chip"><svg class="ic"><use href="#i-bed"/></svg>3 Bilik</span><span class="chip"><svg class="ic"><use href="#i-bath"/></svg>2 Bilik Air</span><span class="chip"><svg class="ic"><use href="#i-deed"/></svg>Freehold</span></div>
+  <div class="x" id="phone" style="left:0;right:0;top:1430px;text-align:center" data-in="1.0" data-a="rise"><span class="btn"><svg class="ic"><use href="#i-phone"/></svg>012-332 6875</span></div>
+  <div class="x sb" style="left:0;right:0;top:1600px;text-align:center;font-size:34px" data-in="1.25" data-a="fade">Hubungi kami untuk lawatan &amp; maklumat lanjut</div>
+</section>
+
+<img id="logo" src="assets/jubimas_logo.png">
+<div id="price"><div class="a">DARI</div><div class="rule"></div><div class="b goldtxt">RM283K</div></div>
+<div id="leak"></div><div class="warm"></div><div class="vig"></div><div class="grain" id="grain"></div>
+
+<script>
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const eOut=p=>1-Math.pow(1-p,3);
+const eQuint=p=>1-Math.pow(1-p,5);
+const eInOut=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const TR=0.5;                         // cross-dissolve length
+const scenes=[...document.querySelectorAll('.sc')].map(el=>({el,t:+el.dataset.t,d:+el.dataset.d,
+  kb:[...el.querySelectorAll('[data-kb]')].map(k=>({k,v:k.dataset.kb.split(',').map(Number)})),
+  xs:[...el.querySelectorAll('.x')].map(x=>({x,i:+x.dataset.in,a:x.dataset.a}))}));
+function apply(x,a,p){
+  const e=eQuint(p);
+  switch(a){
+    case 'fade': x.style.opacity=clamp(p*1.6); x.style.transform=`translateY(${(1-eOut(p))*18}px)`; break;
+    case 'mask': x.style.opacity=1; x.firstElementChild.style.transform=`translateY(${(1-e)*110}%)`; break;
+    case 'line': x.style.opacity=1; x.style.transform=`scaleX(${e})`; break;
+    case 'rise': x.style.opacity=clamp(p*1.8); x.style.transform=`translateY(${(1-e)*70}px)`; break;
+    case 'scale':x.style.opacity=clamp(p*1.8); x.style.transform=`scale(${.86+.14*e})`; break;
+    case 'drop': x.style.opacity=clamp(p*1.8); x.style.transform=`translateY(${(1-e)*-90}px)`; break;
+    case 'fromleft': x.style.opacity=1; x.style.transform=`translateX(${(1-e)*-1080}px)`; break;
+    case 'fromright':x.style.opacity=1; x.style.transform=`translateX(${(1-e)*1080}px)`; break;
+  }
+}
+function render(t){
+  scenes.forEach((s,i)=>{
+    const L=t-s.t, next=scenes[i+1];
+    const vis=L>=0 && (!next || t<next.t+1.0);
+    if(!vis){s.el.style.opacity=0;return;}
+    s.el.style.zIndex=i+1;
+    const pin=clamp(L/TR);
+    s.el.style.opacity=i===0?clamp(t/0.6):eInOut(pin);
+    s.el.style.transform=i===0?'':`scale(${1.035-.035*eOut(pin)})`;
+    s.kb.forEach(({k,v})=>{const p=eInOut(clamp(L/(s.d+1.0))*0.999);const sc=v[0]+(v[1]-v[0])*p;
+      k.style.transform=`translate(${v[2]*(1-2*p)}px,${v[3]*p}px) scale(${sc})`;});
+    s.xs.forEach(({x,i:d,a})=>apply(x,a,clamp((L-d)/0.8)));
+  });
+  // pulse rings on the location pin
+  document.querySelectorAll('.pulse').forEach((r,k)=>{const q=((t-24.2)/1.2+k*.5)%1; if(t<24.2){r.style.opacity=0;return;}
+    r.style.transform=`scale(${1+q*1.6})`; r.style.opacity=(1-q)*.9;});
+  // phone button gentle breathing on the CTA
+  const ph=document.getElementById('phone').firstElementChild; if(t>27.6){const b=((t-27.6)%1)/1;ph.style.transform=`scale(${1+0.025*Math.sin(b*Math.PI)})`;}
+  // chrome: logo and price tag (hidden on CTA which carries its own)
+  const out=clamp(1-(t-26)/0.4);
+  document.getElementById('logo').style.opacity=clamp((t-0.3)/0.6)*out;
+  const pr=document.getElementById('price'); const pp=clamp((t-8.3)/0.7);
+  pr.style.opacity=Math.min(pp,out); pr.querySelector('.rule').style.transform=`scaleX(${eQuint(pp)})`;
+  // warm light leak on the two musical hits
+  let lk=0; for(const d of [4,24]){const q=t-d; if(q>-0.15&&q<1.0) lk=Math.max(lk,q<0?(q+0.15)/0.15*0.55:0.55*(1-eOut(q/1.0)));}
+  document.getElementById('leak').style.opacity=lk;
+  // film grain moves every frame
+  const g=document.getElementById('grain'); const f=Math.floor(t*30);
+  g.style.transform=`translate(${(f*37)%90-45}px,${(f*53)%90-45}px)`;
+}
+window.render=render;
+</script>
+</body></html>

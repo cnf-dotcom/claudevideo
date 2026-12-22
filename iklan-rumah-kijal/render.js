@@ -7,8 +7,8 @@ const [mode, out, a3, a4, a5] = process.argv.slice(2);
 const TOTAL = 32;
 async function page(b, scale) {
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: scale });
-  await p.goto('file://' + path.resolve(__dirname, 'ad.html'));
-  await p.evaluate(() => Promise.all(['600', '700', '800', '900'].map(w => document.fonts.load(`${w} 40px M`))));
+  await p.goto('file://' + path.resolve(__dirname, process.env.HTML || 'ad.html'));
+  await p.evaluate(() => Promise.all([...document.fonts].map(f => f.load().catch(() => {}))));
   await p.evaluate(() => document.fonts.ready);
   // make sure every background photo is decoded before the first shot
   await p.evaluate(async () => {
