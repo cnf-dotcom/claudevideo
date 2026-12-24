@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="ms"><meta charset="utf-8"><style>
+@font-face{font-family:M;font-weight:900;src:url(../kos-rumah-283k/fonts/Montserrat-900.ttf)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#000;font:900 100px/1 M}
+#cam,#cam>*{position:absolute}#cam{inset:0;transform-origin:50% 28%}
+.full{left:0;top:0;width:1080px;height:1920px}
+#tint{-webkit-mask-image:linear-gradient(#000 64%,transparent 75%);overflow:hidden;background:radial-gradient(85% 50% at 50% 27%,#14a596,#0b5d56 55%,#053b37)}
+#rays{position:absolute;left:-960px;top:-960px;width:3000px;height:3000px;background:repeating-conic-gradient(rgba(255,255,255,.10) 0 9deg,transparent 9deg 18deg);-webkit-mask-image:radial-gradient(#000 10%,transparent 48%)}
+#ring{left:540px;top:520px;width:0;height:0;border-radius:50%;border:solid #ffd23f;transform:translate(-50%,-50%)}
+#five{left:34px;top:196px;font-size:690px;letter-spacing:-20px;color:#ffd23f;text-shadow:0 14px 0 #ff6b4a,0 34px 50px rgba(0,0,0,.4);transform-origin:50% 55%}
+#lang{left:458px;top:236px;font-size:106px;letter-spacing:-4px;color:#fff;display:flex;text-shadow:0 8px 24px rgba(0,0,0,.35)}
+#fg{filter:drop-shadow(0 0 26px rgba(0,0,0,.35))}
+#logo{left:0;top:0;width:400px;transform-origin:0 0;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
+.bar{left:50%;white-space:nowrap;border-radius:20px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.bar span{display:inline-block}
+#b1{top:1286px;background:#fff;color:#0b5d56;font-size:76px;padding:18px 34px}
+#b2{top:1390px;background:#ffd23f;color:#053b37;font-size:92px;letter-spacing:-3px;padding:22px 36px}
+#ul{left:0;bottom:0;height:12px;position:absolute;background:#ff6b4a}
+#flash{background:#fff}
+</style><div id="cam"><img id="bg" class="full"><div id="tint" class="full"><div id="rays"></div></div><div id="ring"></div>
+<div id="five">5</div><div id="lang"></div><img id="fg" class="full">
+<img id="logo" src="../kos-rumah-283k/assets/jubimas_logo.png">
+<div id="b1" class="bar"><span>MEMBELI</span></div><div id="b2" class="bar"><span id="w1">RUMAH</span> <span id="w2">PERTAMA</span><div id="ul"></div></div></div>
+<div id="flash" class="full" style="position:absolute"></div><script>
+const $=i=>document.getElementById(i),c=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),p=(t,s,d)=>c((t-s)/d),
+out=x=>1-(1-x)**3,io=x=>x*x*(3-2*x),back=x=>x<=0?0:1+2.4*(x-1)**3+1.4*(x-1)**2,mix=(a,b,x)=>a+(b-a)*x;
+$('lang').innerHTML=[...'LANGKAH'].map(x=>`<i style="font-style:normal">${x}</i>`).join('');
+// word times from the recording: beli 1.02, rumah 1.24, pertama 1.38, "5" 3.72, langkah 4.06
+const HIT=3.70;
+window.seek=async(n,dir)=>{const t=n/24,f=String(n).padStart(4,'0');
+ $('bg').src=`${dir}/bg/${f}.jpg`;$('fg').src=`${dir}/fg/${f}.png`;await Promise.all([$('bg').decode(),$('fg').decode(),$('logo').decode()]);
+ const hit=p(t,HIT,.35),k=t>=HIT?Math.exp(-(t-HIT)*9):0;
+ $('cam').style.transform=`translate(${Math.sin(t*95)*13*k}px,${Math.cos(t*80)*13*k}px) scale(${1.0+.035*io(p(t,0,3.6))*(t<HIT)+(t>=HIT?.03+.05*k:0)})`;
+ $('tint').style.opacity=.94*out(p(t,HIT-.04,.16));$('rays').style.transform=`rotate(${t*9}deg)`;
+ const r=out(p(t,HIT,.6));Object.assign($('ring').style,{width:r*1700+'px',height:r*1700+'px',borderWidth:70*(1-r)+'px',opacity:t>=HIT?1-r:0});
+ $('five').style.opacity=p(t,HIT-.08,.06);$('five').style.transform=`scale(${mix(2.3,1,out(p(t,HIT-.08,.16)))*(1+.018*Math.sin((t-HIT)*5)*hit)}) rotate(${mix(-16,-4,out(p(t,HIT-.08,.25)))}deg)`;
+ [...$('lang').children].forEach((e,i)=>{const s=4.02+i*.03;e.style.opacity=p(t,s,.08);e.style.transform=`translateY(${(1-back(p(t,s,.3)))*90}px)`});
+ const li=back(p(t,.04,.42)),m=io(p(t,3.34,.34)),w=mix(360,250,m)/400*li;
+ const cx=mix(540,888,m),cy=mix(212,500,m)-Math.sin(m*Math.PI)*70;
+ $('logo').style.transform=`translate(${cx-200*w}px,${cy-135*w}px) scale(${w}) `;
+ const bar=(e,s)=>{const x=p(t,s,.3);e.style.opacity=p(t,s,.05);e.style.transform=`translateX(-50%) translateY(${(1-back(x))*80}px) scale(${mix(.7,1,back(x))}) rotate(-2deg)`};
+ bar($('b1'),.98);bar($('b2'),1.2);
+ [['w1',1.2],['w2',1.36]].forEach(([i,s])=>{$(i).style.opacity=p(t,s,.05);$(i).style.transform=`translateY(${mix(40,0,out(p(t,s,.2)))}px)`});
+ $('ul').style.width=100*io(p(t,4.5,.5))+'%';
+ $('flash').style.opacity=t>=HIT?.55*Math.exp(-(t-HIT)*16):0};
+</script></html>
