@@ -27,12 +27,12 @@ def bg(t):
 LOGO=Image.open(os.path.join(HERE,'../kos-rumah-283k/assets/jubimas_logo.png')).convert('RGBA')
 def back(t,k=1.9): t=max(0.,min(1.,t))-1; return t*t*((k+1)*t+k)+1
 def add_logo(im,t):
-    """company logo under the platform: pops in at 0.95 s, grows on "pemaju hartanah" (6.8 s)"""
-    w=300*back((t-.95)/.5)+(170*back((t-6.8)/.55) if t>6.8 else 0)
+    """small company logo at top centre: pops in at 0.95 s and stays"""
+    w=184*back((t-.95)/.5)
     if t<=.95 or w<8: return im
-    w=int(round(w)); h=int(round(w*LOGO.height/LOGO.width)); cx=W//2; cy=int(round(1600+.2*max(0,w-300)+6*math.sin(t*1.9)))
+    w=int(round(w)); h=int(round(w*LOGO.height/LOGO.width)); cx=W//2; cy=112
     pic=Image.fromarray(np.clip(im,0,255).astype(np.uint8)).convert('RGBA'); lg=LOGO.resize((w,h),Image.LANCZOS)
-    sh=Image.new('L',(w+80,h+80)); sh.paste(lg.getchannel('A').point(lambda v:v*.38),(40,40)); sh=sh.filter(ImageFilter.GaussianBlur(14))
+    sh=Image.new('L',(w+80,h+80)); sh.paste(lg.getchannel('A').point(lambda v:v*.38),(40,40)); sh=sh.filter(ImageFilter.GaussianBlur(9))
     pic.paste((0,50,70,255),(cx-w//2-40,cy-h//2-26),sh); pic.alpha_composite(lg,(cx-w//2,cy-h//2))
     return np.asarray(pic.convert('RGB'),np.float32)
 def frame(i):
@@ -40,8 +40,8 @@ def frame(i):
     a=f[...,3:]/255; im=bg(i/FPS)*(1-a)+f[...,:3]*a; im=add_logo(im,i/FPS)
     return np.clip(im+np.random.default_rng(i).uniform(-.5,.5,im.shape),0,255).round().astype(np.uint8)  # dither against banding
 if len(sys.argv)>3: Image.fromarray(frame(int(sys.argv[4]))).save(sys.argv[3]); sys.exit()
-A=os.path.join(HERE,'audio'); pops=[.12,.8,1.0,1.2,2.4,2.7,3.4,3.7,4.0,6.0,6.2,6.35,6.5,6.85]
-inp=['-i',f'{A}/voiceover_yasmin.mp3','-i',f'{A}/music.wav','-i',f'{A}/pop.mp3','-i',f'{A}/whoosh.mp3','-i',f'{A}/airpop.mp3']
+A=os.path.join(HERE,'audio'); pops=[.12,.8,1.0,1.2,2.4,2.7,3.4,3.7,4.0,6.0,6.2,6.35,6.5]
+inp=['-i',f'{A}/voiceover_osman_timed.wav','-i',f'{A}/music.wav','-i',f'{A}/pop.mp3','-i',f'{A}/whoosh.mp3','-i',f'{A}/airpop.mp3']
 fc=["[1:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5,aresample=48000,apad,atrim=0:9,asplit[vo][key]",
     "[2:a]aresample=48000,atrim=0:9,afade=t=in:d=0.15,afade=t=out:st=8.1:d=0.9,volume=0.62[m0]","[m0][key]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=300[m]",
     f"[3:a]aresample=48000,aformat=channel_layouts=stereo,asplit={len(pops)}"+''.join(f'[q{i}]' for i in range(len(pops)))]
