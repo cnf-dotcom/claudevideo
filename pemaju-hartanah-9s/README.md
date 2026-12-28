@@ -13,6 +13,7 @@ Script: "Hi semua! Kami ingin jelaskan satu perkara. Kami merupakan pemaju harta
   Script: "Kami bukan REN dan bukan ejen hartanah. Anda berurusan terus dengan pihak pemaju."
 - `scene4_hubungi_kami.mp4`: scene 4, closing (8 s), zoom in on the house; smartphone, message icon and golden key pop in, then "SELAMAT DATANG" and confetti.
   Script: "Kalau anda sedang mencari rumah baharu, hubungi kami untuk maklumat lanjut!"
+- `jubimas_penuh_32s.mp4`: all four scenes joined (32.5 s), with one continuous background, logo and music
 - `jubimas_gabungan_16s.mp4`: scenes 1 and 2 joined, with one continuous background, logo and music
 - `kit.py`: shared Blender/Cycles kit (materials, house, props, pop-up animation, signs, lights, render)
 - `scene.py`, `scene2.py`, `scene3.py`, `scene4.py`: layout and timeline of each scene
@@ -27,4 +28,5 @@ Rebuild (Python 3.13, `pip install bpy pillow numpy edge-tts`, plus ffmpeg):
     python scene2.py FRAMES2 0 210 1 100 10 && python compose.py 2 FRAMES2 scene2_kunci_harga_tapak.mp4
     python scene3.py FRAMES3 0 255 1 100 10 && python compose.py 3 FRAMES3 scene3_bukan_ejen_terus_pemaju.mp4
     python scene4.py FRAMES4 0 240 1 100 10 && python compose.py 4 FRAMES4 scene4_hubungi_kami.mp4
-    python compose.py join FRAMES1,FRAMES2 jubimas_gabungan_16s.mp4
+    python compose.py 1+2 FRAMES1,FRAMES2 jubimas_gabungan_16s.mp4
+    python compose.py 1+2+3+4 FRAMES1,FRAMES2,FRAMES3,FRAMES4 jubimas_penuh_32s.mp4
