@@ -1,7 +1,8 @@
 """Composite Blender frames over the glowing turquoise background and mux the audio.
 usage: python compose.py SCENE FRAMES_DIR OUT.mp4 [single_frame_out.png frame_no]
+Only rebuild the sound of a finished video: python compose.py SCENE --audio IN.mp4 OUT.mp4
 SCENE is 1, 2, 3 or join; for join give FRAMES_DIR as DIR1,DIR2"""
-import sys,os,subprocess,math,random
+import sys,os,re,subprocess,math,random
 import numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 CFG={'1':dict(dur=9,vo=[('voiceover_osman_timed.wav',0)],music='music.wav',logo=.95,whoosh=[3.0],ding=[6.06],shadow=(45,735,495,865),
@@ -14,7 +15,9 @@ A1,A2=CFG['1'],CFG['2']; J=A1['dur']   # joined version: scene 2 starts at J, ba
 CFG['join']=dict(dur=J+A2['dur'],vo=A1['vo']+[(f,J+a) for f,a in A2['vo']],music='music_join.wav',logo=A1['logo'],whoosh=[3.0,J-.5],ding=[6.06,J+3.55],
     shadow=A1['shadow'],pops=A1['pops']+[J+p for p in A2['pops'] if p>.2])
 JOIN=sys.argv[1]=='join'; CFG=CFG[sys.argv[1]]
-D,OUT=sys.argv[2:4]; W,H,FPS=1080,1920,30; T=CFG['dur']; N=int(T*FPS); HERE=os.path.dirname(os.path.abspath(__file__)); random.seed(7)
+D,OUT=sys.argv[2:4]; AUDIO_ONLY=D=='--audio'
+if AUDIO_ONLY: D,OUT=sys.argv[3:5]
+W,H,FPS=1080,1920,30; T=CFG['dur']; N=int(T*FPS); HERE=os.path.dirname(os.path.abspath(__file__)); random.seed(7)
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); r=np.hypot(xx-W/2,(yy-H*.52)*.8)/1000
 stops=[(0,(150,246,246)),(.38,(60,216,228)),(.75,(16,178,200)),(1.15,(6,138,168))]
 base=np.stack([np.interp(r,[s[0] for s in stops],[s[1][c] for s in stops]) for c in range(3)],-1).astype(np.float32)
@@ -61,13 +64,16 @@ def frame(i):
     f=np.asarray(load(i).resize((W,H),Image.LANCZOS),np.float32)
     a=f[...,3:]/255; im=bg(i/FPS)*(1-a)+f[...,:3]*a; im=add_logo(im,i/FPS)
     return np.clip(im+np.random.default_rng(i).uniform(-.5,.5,im.shape),0,255).round().astype(np.uint8)  # dither against banding
-if len(sys.argv)>4: Image.fromarray(frame(int(sys.argv[5]))).save(sys.argv[4]); sys.exit()
+if len(sys.argv)>4 and not AUDIO_ONLY: Image.fromarray(frame(int(sys.argv[5]))).save(sys.argv[4]); sys.exit()
 A=os.path.join(HERE,'audio'); pops=CFG['pops']
 nv=len(CFG['vo']); st="aresample=48000,aformat=channel_layouts=stereo"
 inp=[]
 for f in [v[0] for v in CFG['vo']]+[CFG['music'],'pop.mp3','whoosh.mp3','airpop.mp3']: inp+=['-i',os.path.join(A,f)]
 fc=[]; lab=''; cnt=[0]
-for i,(_,at) in enumerate(CFG['vo']): fc.append(f"[{1+i}:a]{st},loudnorm=I=-15:TP=-1.5,aresample=48000,adelay={int(at*1000)}:all=1,apad,atrim=0:{T}[v{i}]")
+def gain(f):   # dB to reach -15 LUFS; plain gain, because the loudnorm filter leaves timestamp gaps
+    e=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',os.path.join(A,f),'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr
+    return -15-float(re.findall(r'I:\s+(-?[\d.]+) LUFS',e)[-1])
+for i,(f,at) in enumerate(CFG['vo']): fc.append(f"[{1+i}:a]{st},volume={gain(f):.2f}dB,alimiter=limit=0.84:level=0,adelay={int(at*1000)}:all=1,apad,atrim=0:{T}[v{i}]")
 fc.append(''.join(f'[v{i}]' for i in range(nv))+f"amix=inputs={nv}:normalize=0,asplit[vo][key]")
 fc+=[f"[{nv+1}:a]aresample=48000,atrim=0:{T},afade=t=in:d=0.15,afade=t=out:st={T-.9}:d=0.9,volume=0.62[m0]","[m0][key]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=300[m]"]
 for src,times,vol in ((nv+2,[max(0,p-.05) for p in pops],.16),(nv+3,CFG['whoosh'],.3),(nv+4,CFG['ding'],.4)):
@@ -75,7 +81,9 @@ for src,times,vol in ((nv+2,[max(0,p-.05) for p in pops],.16),(nv+3,CFG['whoosh'
     ts=times+([0] if src==nv+3 else []); n=len(ts)   # plus a soft opening whoosh
     fc.append(f"[{src}:a]{st},asplit={n}"+''.join(f'[{tag}q{i}]' for i in range(n)))
     for i,x in enumerate(ts): fc.append(f"[{tag}q{i}]adelay={int(x*1000)}:all=1,volume={vol if x or src!=nv+3 else .22}[{tag}p{i}]"); lab+=f'[{tag}p{i}]'; cnt[0]+=1
-fc.append(f"[vo][m]{lab}amix=inputs={2+cnt[0]}:normalize=0:duration=longest,alimiter=limit=0.89:level=0,apad,atrim=0:{T}[a]")
+fc.append(f"[vo][m]{lab}amix=inputs={2+cnt[0]}:normalize=0:duration=longest,alimiter=limit=0.89:level=0,apad,atrim=0:{T},asetpts=N/SR/TB[a]")
+if AUDIO_ONLY:
+    sys.exit(subprocess.call(['ffmpeg','-v','error','-y','-i',D,*inp,'-filter_complex',';'.join(fc),'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-t',str(T),'-movflags','+faststart',OUT]))
 p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',*inp,'-filter_complex',';'.join(fc),'-map','0:v','-map','[a]',
  '-c:v','libx264','-crf','16','-preset','medium','-vf','scale=out_color_matrix=bt709:out_range=tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-t',str(T),'-movflags','+faststart',OUT],stdin=subprocess.PIPE)
 from multiprocessing import Pool
