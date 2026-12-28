@@ -32,7 +32,7 @@ if len(sys.argv)>3: Image.fromarray(frame(int(sys.argv[4]))).save(sys.argv[3]); 
 A=os.path.join(HERE,'audio'); pops=[.12,.8,1.2,2.4,2.7,3.4,3.7,4.0,6.0,6.2,6.35,6.5]
 inp=['-i',f'{A}/voiceover_yasmin.mp3','-i',f'{A}/music.wav','-i',f'{A}/pop.mp3','-i',f'{A}/whoosh.mp3','-i',f'{A}/airpop.mp3']
 fc=["[1:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5,aresample=48000,apad,atrim=0:9,asplit[vo][key]",
-    "[2:a]aresample=48000,atrim=0:9,afade=t=in:d=0.15,afade=t=out:st=8.1:d=0.9,volume=0.30[m0]","[m0][key]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=300[m]",
+    "[2:a]aresample=48000,atrim=0:9,afade=t=in:d=0.15,afade=t=out:st=8.1:d=0.9,volume=0.62[m0]","[m0][key]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=300[m]",
     f"[3:a]aresample=48000,aformat=channel_layouts=stereo,asplit={len(pops)}"+''.join(f'[q{i}]' for i in range(len(pops)))]
 lab=''
 for i,p in enumerate(pops): ms=int(max(0,p-.05)*1000); fc.append(f"[q{i}]adelay={ms}:all=1,volume=0.16[p{i}]"); lab+=f'[p{i}]'
