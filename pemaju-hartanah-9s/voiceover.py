@@ -1,5 +1,5 @@
 """Malay voice-over with word timings. usage: python voiceover.py NAME RATE "TEXT"  ->  audio/NAME.mp3 + audio/NAME.json
-Takes used: scene 1 voiceover_osman -14%, scenes 2-3 voiceover_osman_s2 and _s3 -10%"""
+Takes used: scene 1 voiceover_osman -14%, scenes 2-4 voiceover_osman_s2, _s3, _s4 -10%"""
 import asyncio, edge_tts, json, sys
 NAME,RATE,T=sys.argv[1:4]
 async def m():

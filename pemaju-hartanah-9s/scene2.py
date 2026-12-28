@@ -35,11 +35,7 @@ def fcam(t):
 ANIM.insert(0,fcam)
 
 # ---------- infographic items (camera space: x right, y up, z towards viewer) ----------
-b=B(); torus(b,(0,.55,0),.38,.115,'gold'); b.cyl((0,-.4,0),.085,.085,1.15,'gold',32,rot=RX)
-b.cyl((0,.1,0),.15,.15,.09,'gold',32,rot=RX); b.cyl((0,-.02,0),.125,.125,.06,'gold',32,rot=RX); b.ball((0,-.97,0),.085,'gold')
-for y0,w in ((-.62,.3),(-.79,.22),(-.95,.33)): b.box(.03,.03+w,y0,y0+.115,-.055,.055,'gold',.02)
-b.prism([(-.13,.4),(.13,.4),(.13,.57),(.19,.57),(0,.75),(-.19,.57),(-.13,.57)],'z',-.05,.05,'gold')
-KEY=obj(b.mesh('key'),'key')
+KEY=build_key()
 b=B(); b.cyl((0,0,0),.56,.56,.16,'green',72,bev=.05); torus(b,(0,0,.03),.56,.075,'white'); CHK=obj(b.mesh('chk'),'chk')
 tick=shape(rnd([(-.3,.02),(-.19,.13),(-.07,.0),(.2,.28),(.31,.17),(-.07,-.22)],.03,3),'white',.03,.015); tick.parent=CHK; tick.location=(0,-.02,.13)
 TAG=shape(rnd([(-.58,-.8),(.58,-.8),(.58,.32),(.24,.74),(-.24,.74),(-.58,.32)],.14),'tag',.05,.035,(circ(0,.5,.105),))
@@ -48,18 +44,6 @@ rm=text('RM',.62,'white',TAG,(0,-.24,.13),.03)
 for (x0,x1) in ((-.4,.4),): 
     ln=shape(rnd([(x0,-.03),(x1,-.03),(x1,.03),(x0,.03)],.025,3),'yellow',.012,.01); ln.parent=TAG; ln.location=(0,-.6,.1)
 b=B(); torus(b,(0,.82,0),.32,.03,'yellow',Matrix.Rotation(math.radians(70),3,'Y')); loop=obj(b.mesh('loop'),'loop'); loop.parent=TAG
-def item(o,x,y,t0,base,rot,spin=1,kids=()):
-    ui(o,x,y,.6); Y0=o.location.y
-    for c in (o,*kids): c.visible_shadow=False
-    def f(t):
-        q=(t-t0)/.62; o.hide_render=q<=0.01
-        for c in kids: c.hide_render=o.hide_render
-        if q<=0.01: return
-        s=max(back(q,2.3),.01)*base; u=t-t0; o.scale=(s,)*3
-        hop=abs(math.sin(u*math.pi/.5))*.42*math.exp(-u*2.6) if u>.3 else 0     # bounces that die away
-        o.location.y=Y0+hop+.05*math.sin(u*2.2)
-        o.rotation_euler=(0,(1-out(q/1.5))*-2*math.pi*spin+math.radians(16)*math.sin(u*1.9),math.radians(rot+5*math.sin(u*2.4)*math.exp(-u*.5)))
-    ANIM.append(f)
 KX,KY,CX,CY,GX,GY=-.735,-.02,-.02,.225,.70,-.02
 item(KEY,KX,KY,T_KEY,.8,17); item(CHK,CX,CY,T_CHK,.82,0,1,(tick,)); item(TAG,GX,GY,T_TAG,.86,-10,1,(rm,rim,ln,loop))
 for x,y,t0,n in ((KX,KY,T_KEY,6),(CX,CY,T_CHK,6),(GX,GY,T_TAG,8)):
@@ -74,7 +58,4 @@ for x,y,t0,n in ((KX,KY,T_KEY,6),(CX,CY,T_CHK,6),(GX,GY,T_TAG,8)):
 title("RUMAH\nBAHARU",4.0,2.0,'white','navy',.84,T_KEY,T_CHK-.24)
 title("TERUS DARIPADA\nPEMAJU",4.5,1.9,'yellow','navy',.55,T_CHK,T_TAG-.24)
 title("HARGA\nTAPAK!",4.1,2.05,'orange','white',.92,T_TAG,None)
-for x,y,s,d,t0 in ((-.8,.30,.5,-1,.3),(.8,.33,.42,-1,.4),(.62,.93,.36,-2,.5),(-.66,.9,.42,-2,.45)):
-    o=obj(CLOUD,'cloud'); ui(o,x,y,d); pop(o,t0,.6,base=s); X=o.location.x
-    ANIM.append(lambda t,o=o,X=X,q=t0: setattr(o.location,'x',X+.12*math.sin(t*.9+q*5)))
-run()
+clouds(); run()

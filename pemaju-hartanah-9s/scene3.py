@@ -46,8 +46,6 @@ def person(body,skin,suit=True,tie='tie'):
     else: patch(bb,[(-.2,1.77),(0,1.8),(.2,1.77),(0,1.58)],skin,.02)
     return bb
 def child(me,par,loc=(0,0,0),rx=0): o=obj(me,'c',loc,0,par); o.rotation_euler.x=rx; return o
-def label(txt,par,loc,size,m='navy',w=None,cardm='white',h=.62):   # standing name plate facing the viewer
-    c=card(w,h,.2,cardm); c.data.extrude=.05; c.data.bevel_depth=.03; c.parent=par; c.location=loc; c.rotation_euler=(math.pi/2-.12,0,0); tx=text(txt,size,m,c,(0,-.01,.1),.03); tx.data.bevel_depth=.005; return [c,tx]
 def rootpop(loc,t0,kids,base,t_out=None,extra=None):
     r=bpy.data.objects.new('root',None); COL.objects.link(r); r.location=loc
     for k_ in kids: k_.parent=r
@@ -123,18 +121,8 @@ ANIM.append(farr)
 def put(me,x,y,t,s=1): pop(obj(me,'p',(x,y,.06),0 if me is BUSH else x),t,.5,base=s)
 for x,y,t,s,m in ((-4.5,1.6,.8,1.6,T2),(4.75,1.0,.9,1.5,T2),(-3.6,3.3,.85,1.9,T1),(0,4.5,.95,1.7,T1),(-1.4,4.2,1.0,1.4,T2),(1.3,4.3,1.05,1.4,T2)): put(m,x,y,t,s)
 for x,t in ((-2.1,.85),(-.7,.92),(.7,.99),(2.1,1.06)): put(BUSH,x,-4.55,t,1.25)
-def burst(x,y,t0,n,cols=('yellow','white')):
-    for i in range(n):
-        a=2*math.pi*(i+.3)/n; o=shape(star,cols[i%2],.02,.012); ui(o,x,y,.3); o0=o.location.copy(); sz=random.uniform(.22,.36)
-        def f(t,o=o,o0=o0,a=a,sz=sz):
-            q=(t-t0)/.75; o.hide_render=not 0<q<1
-            if 0<q<1: d=.45+.8*out(q); s=sz*math.sin(math.pi*q)+.001; o.scale=(s,)*3; o.location=(o0.x+d*math.cos(a),o0.y+d*math.sin(a),o0.z); o.rotation_euler.z=q*2
-        ANIM.append(f)
 burst(.45,-.05,T_ARR+.35,8); burst(-.5,.12,T_END,8)
 title("BUKAN\nREN",3.7,2.0,'white','xred',.86,X1-.1,X2-.3)
 title("BUKAN EJEN\nHARTANAH",4.6,2.0,'yellow','navy',.76,X2-.08,OUT_)
 title("TERUS DENGAN\nPEMAJU",4.7,2.0,'orange','white',.69,T_ARR,None)
-for x,y,s,d,t0 in ((-.8,.30,.5,-1,.3),(.8,.33,.42,-1,.4),(.62,.93,.36,-2,.5),(-.66,.9,.42,-2,.45)):
-    o=obj(CLOUD,'cloud'); ui(o,x,y,d); pop(o,t0,.6,base=s); X=o.location.x
-    ANIM.append(lambda t,o=o,X=X,q=t0: setattr(o.location,'x',X+.12*math.sin(t*.9+q*5)))
-run()
+clouds(); run()

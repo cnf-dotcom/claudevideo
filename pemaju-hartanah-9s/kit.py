@@ -248,6 +248,38 @@ def torus(bb,c,R0,r0,m,rot=None):
     bmesh.ops.translate(t,vec=Vector(c),verts=t.verts); bmesh.ops.recalc_face_normals(t,faces=t.faces[:]); bb._merge(t,m,True)
 RX=Matrix.Rotation(math.pi/2,3,'X')
 star=[(.5*q*math.cos(math.pi*i/4),.5*q*math.sin(math.pi*i/4)) for i in range(8) for q in ((1 if i%2==0 else .28),)]
+# ---------- reusable infographic pieces ----------
+def build_key():
+    b=B(); torus(b,(0,.55,0),.38,.115,'gold'); b.cyl((0,-.4,0),.085,.085,1.15,'gold',32,rot=RX)
+    b.cyl((0,.1,0),.15,.15,.09,'gold',32,rot=RX); b.cyl((0,-.02,0),.125,.125,.06,'gold',32,rot=RX); b.ball((0,-.97,0),.085,'gold')
+    for y0,w in ((-.62,.3),(-.79,.22),(-.95,.33)): b.box(.03,.03+w,y0,y0+.115,-.055,.055,'gold',.02)
+    b.prism([(-.13,.4),(.13,.4),(.13,.57),(.19,.57),(0,.75),(-.19,.57),(-.13,.57)],'z',-.05,.05,'gold')
+    return obj(b.mesh('key'),'key')
+def item(o,x,y,t0,base,rot,spin=1,kids=()):
+    ui(o,x,y,.6); Y0=o.location.y
+    for c in (o,*kids): c.visible_shadow=False
+    def f(t):
+        q=(t-t0)/.62; o.hide_render=q<=0.01
+        for c in kids: c.hide_render=o.hide_render
+        if q<=0.01: return
+        s=max(back(q,2.3),.01)*base; u=t-t0; o.scale=(s,)*3
+        hop=abs(math.sin(u*math.pi/.5))*.42*math.exp(-u*2.6) if u>.3 else 0     # bounces that die away
+        o.location.y=Y0+hop+.05*math.sin(u*2.2)
+        o.rotation_euler=(0,(1-out(q/1.5))*-2*math.pi*spin+math.radians(16)*math.sin(u*1.9),math.radians(rot+5*math.sin(u*2.4)*math.exp(-u*.5)))
+    ANIM.append(f)
+def label(txt,par,loc,size,m='navy',w=None,cardm='white',h=.62):   # standing name plate facing the viewer
+    c=card(w,h,.2,cardm); c.data.extrude=.05; c.data.bevel_depth=.03; c.parent=par; c.location=loc; c.rotation_euler=(math.pi/2-.12,0,0); tx=text(txt,size,m,c,(0,-.01,.1),.03); tx.data.bevel_depth=.005; return [c,tx]
+def burst(x,y,t0,n,cols=('yellow','white')):
+    for i in range(n):
+        a=2*math.pi*(i+.3)/n; o=shape(star,cols[i%2],.02,.012); ui(o,x,y,.3); o0=o.location.copy(); sz=random.uniform(.22,.36)
+        def f(t,o=o,o0=o0,a=a,sz=sz):
+            q=(t-t0)/.75; o.hide_render=not 0<q<1
+            if 0<q<1: d=.45+.8*out(q); s=sz*math.sin(math.pi*q)+.001; o.scale=(s,)*3; o.location=(o0.x+d*math.cos(a),o0.y+d*math.sin(a),o0.z); o.rotation_euler.z=q*2
+        ANIM.append(f)
+def clouds():
+    for x,y,s,d,t0 in ((-.8,.30,.5,-1,.3),(.8,.33,.42,-1,.4),(.62,.93,.36,-2,.5),(-.66,.9,.42,-2,.45)):
+        o=obj(CLOUD,'cloud'); ui(o,x,y,d); pop(o,t0,.6,base=s); X=o.location.x
+        ANIM.append(lambda t,o=o,X=X,q=t0: setattr(o.location,'x',X+.12*math.sin(t*.9+q*5)))
 # ---------- light + render ----------
 def area(loc,size,power,col,tgt=(0,0,0)):
     l=bpy.data.lights.new('a','AREA'); l.size=size; l.energy=power; l.color=col; o=bpy.data.objects.new('a',l); COL.objects.link(o)

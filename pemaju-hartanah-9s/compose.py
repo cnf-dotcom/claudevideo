@@ -1,7 +1,7 @@
 """Composite Blender frames over the glowing turquoise background and mux the audio.
 usage: python compose.py SCENE FRAMES_DIR OUT.mp4 [single_frame_out.png frame_no]
 Only rebuild the sound of a finished video: python compose.py SCENE --audio IN.mp4 OUT.mp4
-SCENE is 1, 2, 3 or join; for join give FRAMES_DIR as DIR1,DIR2"""
+SCENE is 1, 2, 3, 4 or join; for join give FRAMES_DIR as DIR1,DIR2"""
 import sys,os,re,subprocess,math,random
 import numpy as np
 from PIL import Image,ImageDraw,ImageFilter
@@ -10,7 +10,9 @@ CFG={'1':dict(dur=9,vo=[('voiceover_osman_timed.wav',0)],music='music.wav',logo=
      '2':dict(dur=7,vo=[('voiceover_osman_s2.mp3',.69)],music='music_s2.wav',logo=.1,whoosh=[.35],ding=[3.55],shadow=(45,745,495,875),
          pops=[.12,.5,.65,.95,1.5,2.3,4.08]),
      '3':dict(dur=8.5,vo=[('voiceover_osman_s3.mp3',.8)],music='music_s3.wav',logo=.1,whoosh=[3.72,5.5],ding=[3.42,6.05],shadow=(45,735,495,865),
-         pops=[.12,.55,.75,1.6,2.55,4.0,4.5,5.85])}
+         pops=[.12,.55,.75,1.6,2.55,4.0,4.5,5.85]),
+     '4':dict(dur=8,vo=[('voiceover_osman_s4.mp3',.79)],music='music_s4.wav',logo=.1,whoosh=[3.25],ding=[1.35,5.05],shadow=(45,735,495,865),
+         pops=[.12,.45,.6,.85,1.92,3.36,4.05,4.72,5.6])}
 A1,A2=CFG['1'],CFG['2']; J=A1['dur']   # joined version: scene 2 starts at J, background/logo/music run through
 CFG['join']=dict(dur=J+A2['dur'],vo=A1['vo']+[(f,J+a) for f,a in A2['vo']],music='music_join.wav',logo=A1['logo'],whoosh=[3.0,J-.5],ding=[6.06,J+3.55],
     shadow=A1['shadow'],pops=A1['pops']+[J+p for p in A2['pops'] if p>.2])
