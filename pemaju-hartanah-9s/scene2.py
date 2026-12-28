@@ -1,8 +1,7 @@
 """Scene 2 (7 s): one terrace house on the platform; golden key, green checkmark and price tag bounce in beside it. Usage: see kit.py"""
 from kit import *
 mat('gold','#F7A400',.28,0,.7); mat('green','#0BA648',.5); mat('tag','#E01F2D',.55); mat('glass','#1D5668',.08)
-for l in [o for o in COL.objects if o.type=='LIGHT' and o.data.type=='AREA']:   # push the front fill back so it lights signs and house evenly
-    l.location=(8,-62,14); l.data.size=33; l.data.energy=7500; l.rotation_euler=(-Vector(l.location)).to_track_quat('-Z','Y').to_euler()
+soft_fill()
 R=5.6; HS=2.5
 # voice-over starts at 0.8 s (0.69 + word time): rumah 1.55 | terus 2.31 | pemaju 3.07 | harga 4.11 | tapak 4.46
 T_KEY,T_CHK,T_TAG=1.5,2.3,4.08
@@ -36,28 +35,6 @@ def fcam(t):
 ANIM.insert(0,fcam)
 
 # ---------- infographic items (camera space: x right, y up, z towards viewer) ----------
-def shape(pts,m,ext=.06,bev=.03,holes=()):
-    c=bpy.data.curves.new('shape','CURVE'); c.dimensions='2D'; c.fill_mode='BOTH'; c.extrude=ext; c.bevel_depth=bev; c.bevel_resolution=4
-    for pp in (pts,*holes):
-        sp=c.splines.new('POLY'); sp.points.add(len(pp)-1); sp.use_cyclic_u=True
-        for i,(x,y) in enumerate(pp): sp.points[i].co=(x,y,0,1)
-    c.materials.append(MATS[m]); o=bpy.data.objects.new('shape',c); COL.objects.link(o); return o
-def circ(x,y,r,n=40): return [(x+r*math.cos(2*math.pi*i/n),y+r*math.sin(2*math.pi*i/n)) for i in range(n)]
-def rnd(poly,r=.12,n=7):   # polygon with rounded corners
-    P=[Vector(p) for p in poly]; o=[]
-    for i,p in enumerate(P):
-        a=p+(P[i-1]-p).normalized()*r; c=p+(P[(i+1)%len(P)]-p).normalized()*r
-        o+=[tuple((1-s)**2*a+2*s*(1-s)*p+s*s*c) for s in [j/n for j in range(n+1)]]
-    return o
-def torus(bb,c,R0,r0,m,rot=None):
-    t=bmesh.new(); N,M=56,18; g=[]
-    for i in range(N):
-        a=2*math.pi*i/N; g.append([t.verts.new(((R0+r0*math.cos(q))*math.cos(a),(R0+r0*math.cos(q))*math.sin(a),r0*math.sin(q))) for q in [2*math.pi*j/M for j in range(M)]])
-    for i in range(N):
-        for j in range(M): t.faces.new((g[i][j],g[(i+1)%N][j],g[(i+1)%N][(j+1)%M],g[i][(j+1)%M]))
-    if rot: bmesh.ops.transform(t,matrix=rot.to_4x4(),verts=t.verts)
-    bmesh.ops.translate(t,vec=Vector(c),verts=t.verts); bmesh.ops.recalc_face_normals(t,faces=t.faces[:]); bb._merge(t,m,True)
-RX=Matrix.Rotation(math.pi/2,3,'X')
 b=B(); torus(b,(0,.55,0),.38,.115,'gold'); b.cyl((0,-.4,0),.085,.085,1.15,'gold',32,rot=RX)
 b.cyl((0,.1,0),.15,.15,.09,'gold',32,rot=RX); b.cyl((0,-.02,0),.125,.125,.06,'gold',32,rot=RX); b.ball((0,-.97,0),.085,'gold')
 for y0,w in ((-.62,.3),(-.79,.22),(-.95,.33)): b.box(.03,.03+w,y0,y0+.115,-.055,.055,'gold',.02)
@@ -85,7 +62,6 @@ def item(o,x,y,t0,base,rot,spin=1,kids=()):
     ANIM.append(f)
 KX,KY,CX,CY,GX,GY=-.735,-.02,-.02,.225,.70,-.02
 item(KEY,KX,KY,T_KEY,.8,17); item(CHK,CX,CY,T_CHK,.82,0,1,(tick,)); item(TAG,GX,GY,T_TAG,.86,-10,1,(rm,rim,ln,loop))
-star=[(.5*q*math.cos(math.pi*i/4),.5*q*math.sin(math.pi*i/4)) for i in range(8) for q in ((1 if i%2==0 else .28),)]
 for x,y,t0,n in ((KX,KY,T_KEY,6),(CX,CY,T_CHK,6),(GX,GY,T_TAG,8)):
     for i in range(n):
         a=2*math.pi*(i+.3)/n; o=shape(star,'yellow' if i%2 else 'white',.02,.012); ui(o,x,y,.3); o0=o.location.copy(); sz=random.uniform(.22,.36)

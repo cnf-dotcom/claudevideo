@@ -224,6 +224,30 @@ def title(body,w,h,cm,tm,size,t0,t1,tail=False):
     g=ANIM[-1]
     def f(t): g(t); tx.hide_render=o.hide_render; o.rotation_euler=(math.radians(-6),math.radians(7*math.sin((t-t0)*1.7)),math.radians(-2+2*math.sin((t-t0)*2.1)))
     ANIM[-1]=f
+# ---------- extruded shapes ----------
+def shape(pts,m,ext=.06,bev=.03,holes=()):
+    c=bpy.data.curves.new('shape','CURVE'); c.dimensions='2D'; c.fill_mode='BOTH'; c.extrude=ext; c.bevel_depth=bev; c.bevel_resolution=4
+    for pp in (pts,*holes):
+        sp=c.splines.new('POLY'); sp.points.add(len(pp)-1); sp.use_cyclic_u=True
+        for i,(x,y) in enumerate(pp): sp.points[i].co=(x,y,0,1)
+    c.materials.append(MATS[m]); o=bpy.data.objects.new('shape',c); COL.objects.link(o); return o
+def circ(x,y,r,n=40): return [(x+r*math.cos(2*math.pi*i/n),y+r*math.sin(2*math.pi*i/n)) for i in range(n)]
+def rnd(poly,r=.12,n=7):   # polygon with rounded corners
+    P=[Vector(p) for p in poly]; o=[]
+    for i,p in enumerate(P):
+        a=p+(P[i-1]-p).normalized()*r; c=p+(P[(i+1)%len(P)]-p).normalized()*r
+        o+=[tuple((1-s)**2*a+2*s*(1-s)*p+s*s*c) for s in [j/n for j in range(n+1)]]
+    return o
+def torus(bb,c,R0,r0,m,rot=None):
+    t=bmesh.new(); N,M=56,18; g=[]
+    for i in range(N):
+        a=2*math.pi*i/N; g.append([t.verts.new(((R0+r0*math.cos(q))*math.cos(a),(R0+r0*math.cos(q))*math.sin(a),r0*math.sin(q))) for q in [2*math.pi*j/M for j in range(M)]])
+    for i in range(N):
+        for j in range(M): t.faces.new((g[i][j],g[(i+1)%N][j],g[(i+1)%N][(j+1)%M],g[i][(j+1)%M]))
+    if rot: bmesh.ops.transform(t,matrix=rot.to_4x4(),verts=t.verts)
+    bmesh.ops.translate(t,vec=Vector(c),verts=t.verts); bmesh.ops.recalc_face_normals(t,faces=t.faces[:]); bb._merge(t,m,True)
+RX=Matrix.Rotation(math.pi/2,3,'X')
+star=[(.5*q*math.cos(math.pi*i/4),.5*q*math.sin(math.pi*i/4)) for i in range(8) for q in ((1 if i%2==0 else .28),)]
 # ---------- light + render ----------
 def area(loc,size,power,col,tgt=(0,0,0)):
     l=bpy.data.lights.new('a','AREA'); l.size=size; l.energy=power; l.color=col; o=bpy.data.objects.new('a',l); COL.objects.link(o)
@@ -241,6 +265,10 @@ S.render.use_persistent_data=True; S.render.film_transparent=True
 S.render.resolution_x,S.render.resolution_y,S.render.resolution_percentage=1080,1920,SCALE
 S.view_settings.view_transform='Standard'; S.view_settings.look='None'; S.view_settings.exposure=-.12
 S.render.image_settings.file_format='PNG'; S.render.image_settings.color_mode='RGBA'; S.render.image_settings.compression=20
+def soft_fill():
+    """push the front fill light far back so it lights camera-facing signs and the set evenly"""
+    for l in [o for o in COL.objects if o.type=='LIGHT' and o.data.type=='AREA']:
+        l.location=(8,-62,14); l.data.size=33; l.data.energy=7500; l.rotation_euler=(-Vector(l.location)).to_track_quat('-Z','Y').to_euler()
 def run():
     os.makedirs(OUT,exist_ok=True)
     for f in range(F0,F1,STEP):

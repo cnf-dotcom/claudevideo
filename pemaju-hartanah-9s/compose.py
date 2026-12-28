@@ -1,18 +1,20 @@
 """Composite Blender frames over the glowing turquoise background and mux the audio.
 usage: python compose.py SCENE FRAMES_DIR OUT.mp4 [single_frame_out.png frame_no]
-SCENE is 1, 2 or join; for join give FRAMES_DIR as DIR1,DIR2"""
+SCENE is 1, 2, 3 or join; for join give FRAMES_DIR as DIR1,DIR2"""
 import sys,os,subprocess,math,random
 import numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 CFG={'1':dict(dur=9,vo=[('voiceover_osman_timed.wav',0)],music='music.wav',logo=.95,whoosh=[3.0],ding=[6.06],shadow=(45,735,495,865),
          pops=[.12,.8,1.0,1.2,2.4,2.7,3.4,3.7,4.0,6.0,6.2,6.35,6.5]),
      '2':dict(dur=7,vo=[('voiceover_osman_s2.mp3',.69)],music='music_s2.wav',logo=.1,whoosh=[.35],ding=[3.55],shadow=(45,745,495,875),
-         pops=[.12,.5,.65,.95,1.5,2.3,4.08])}
+         pops=[.12,.5,.65,.95,1.5,2.3,4.08]),
+     '3':dict(dur=8.5,vo=[('voiceover_osman_s3.mp3',.8)],music='music_s3.wav',logo=.1,whoosh=[3.72,5.5],ding=[3.42,6.05],shadow=(45,735,495,865),
+         pops=[.12,.55,.75,1.6,2.55,4.0,4.5,5.85])}
 A1,A2=CFG['1'],CFG['2']; J=A1['dur']   # joined version: scene 2 starts at J, background/logo/music run through
 CFG['join']=dict(dur=J+A2['dur'],vo=A1['vo']+[(f,J+a) for f,a in A2['vo']],music='music_join.wav',logo=A1['logo'],whoosh=[3.0,J-.5],ding=[6.06,J+3.55],
     shadow=A1['shadow'],pops=A1['pops']+[J+p for p in A2['pops'] if p>.2])
 JOIN=sys.argv[1]=='join'; CFG=CFG[sys.argv[1]]
-D,OUT=sys.argv[2:4]; W,H,FPS=1080,1920,30; T=CFG['dur']; N=T*FPS; HERE=os.path.dirname(os.path.abspath(__file__)); random.seed(7)
+D,OUT=sys.argv[2:4]; W,H,FPS=1080,1920,30; T=CFG['dur']; N=int(T*FPS); HERE=os.path.dirname(os.path.abspath(__file__)); random.seed(7)
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); r=np.hypot(xx-W/2,(yy-H*.52)*.8)/1000
 stops=[(0,(150,246,246)),(.38,(60,216,228)),(.75,(16,178,200)),(1.15,(6,138,168))]
 base=np.stack([np.interp(r,[s[0] for s in stops],[s[1][c] for s in stops]) for c in range(3)],-1).astype(np.float32)
