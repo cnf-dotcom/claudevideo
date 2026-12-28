@@ -1,7 +1,7 @@
 import numpy as np,subprocess,wave
-SR=48000;T=10.0;n=int(SR*T);rng=np.random.default_rng(1)
-subprocess.run("ffmpeg -v error -y -i g.mp3 -af \"highpass=f=110,equalizer=f=3200:t=q:w=1.2:g=2.5,equalizer=f=280:t=q:w=1:g=-2,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,loudnorm=I=-16:TP=-2:LRA=7\" -ar 48000 -ac 1 -f f32le vo.raw",shell=True,check=True)
-vo=np.fromfile('vo.raw',np.float32);D=int(.9*SR);V=np.zeros(n);V[D:D+len(vo)]=vo[:n-D]
+SR=48000;T=8.0;n=int(SR*T);rng=np.random.default_rng(1)
+subprocess.run("ffmpeg -v error -y -i g8.wav -af \"highpass=f=110,equalizer=f=3200:t=q:w=1.2:g=2.5,equalizer=f=280:t=q:w=1:g=-2,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,loudnorm=I=-16:TP=-2:LRA=7\" -ar 48000 -ac 1 -f f32le vo.raw",shell=True,check=True)
+vo=np.fromfile('vo.raw',np.float32);D=int(.35*SR);V=np.zeros(n);V[D:D+len(vo)]=vo[:n-D]
 f=lambda m:440*2**((m-69)/12)
 mus=np.zeros(n+SR*3);beat=60/92
 def note(t,m,d,a,kind):
@@ -22,7 +22,7 @@ for d,g in((.083,.32),(.127,.25),(.191,.18),(.287,.12)):
     k=int(d*SR);rv[k:]+=g*m[:-k]
 rv/=np.abs(rv).max()
 env=np.abs(V);w=int(.12*SR);env=np.convolve(env,np.ones(w)/w,'same');duck=1-.5*np.clip(env/.05,0,1);duck=np.convolve(duck,np.ones(w)/w,'same')
-t=np.arange(n)/SR;fade=np.minimum(1,t/.4)*np.minimum(1,(T-t)/1.3)
+t=np.arange(n)/SR;fade=np.minimum(1,t/.4)*np.minimum(1,(T-t)/.8)
 k=int(.011*SR);Lc=rv*duck*fade*.24;Rc=np.roll(Lc,k)
 o=np.stack([V*.9+Lc,V*.9+Rc],1);print('peak',np.abs(o).max(),'vo ends',(np.nonzero(np.abs(V)>.01)[0].max())/SR)
 o=np.clip(o,-.97,.97)

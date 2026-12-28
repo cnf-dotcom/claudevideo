@@ -1,6 +1,6 @@
 # Beauté Shi Berry Set: product showcase
 
-Vertical 1080x1920, 30 fps, 10 s. Five products on a pastel pink table with strawberries, slow push-in.
+Vertical 1080x1920, 30 fps, 8 s. Five products on a pastel pink table with strawberries, slow push-in.
 
 - `beauteshi_berry_set.mp4`: final video (Malay voice-over, soft music)
 - `beauteshi_berry_set_no_voice.mp4`: same picture, music only

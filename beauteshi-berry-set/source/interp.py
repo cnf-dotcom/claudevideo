@@ -1,5 +1,5 @@
 import OpenEXR,numpy as np,cv2,subprocess,os,sys
-W_,H_=1080,1920;NK=13;FPS=30;N=300;F=62/36*H_
+W_,H_=1080,1920;NK=13;FPS=30;N=240;F=62/36*H_
 def load(i):
     p={}
     for part in OpenEXR.File(f'kf/{i:04d}.exr').parts:
@@ -37,13 +37,12 @@ def frame(n,ks):
         if i<a:del ks[i]
     o=warp(ks[a],M)*(1-w)+warp(ks[a+1],M)*w
     o=tone(o)*vig+grain[n%6]
-    t=n/FPS;p=np.clip((t-.35)/.7,0,1);p=1-(1-p)**3
+    t=n/FPS;p=np.clip((t-.25)/.6,0,1);p=1-(1-p)**3
     if p>0:
         A=ta;C=tc
         if p<1:
             m=np.float32([[1,0,0],[0,1,26*(1-p)]]);A=cv2.warpAffine(ta,m,(W_,H_))[...,None];C=cv2.warpAffine(tc,m,(W_,H_),borderMode=cv2.BORDER_REPLICATE)
         o=o*(1-A*p)+C*A*p
-    o=o*np.clip((t+.12)/.45,0,1)+ (1-np.clip((t+.12)/.45,0,1))*np.float32([.98,.86,.89])
     return (np.clip(o,0,1)*255+.5).astype(np.uint8)
 if __name__=='__main__':
     lo,hi,out=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]
