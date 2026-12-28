@@ -1,12 +1,17 @@
 """Composite Blender frames over the glowing turquoise background and mux the audio.
-usage: python compose.py SCENE(1|2) FRAMES_DIR OUT.mp4 [single_frame_out.png frame_no]"""
+usage: python compose.py SCENE FRAMES_DIR OUT.mp4 [single_frame_out.png frame_no]
+SCENE is 1, 2 or join; for join give FRAMES_DIR as DIR1,DIR2"""
 import sys,os,subprocess,math,random
 import numpy as np
 from PIL import Image,ImageDraw,ImageFilter
-CFG={'1':dict(dur=9,vo='voiceover_osman_timed.wav',vo_at=0,music='music.wav',logo=.95,whoosh=3.0,ding=6.06,shadow=(45,735,495,865),
+CFG={'1':dict(dur=9,vo=[('voiceover_osman_timed.wav',0)],music='music.wav',logo=.95,whoosh=[3.0],ding=[6.06],shadow=(45,735,495,865),
          pops=[.12,.8,1.0,1.2,2.4,2.7,3.4,3.7,4.0,6.0,6.2,6.35,6.5]),
-     '2':dict(dur=7,vo='voiceover_osman_s2.mp3',vo_at=.69,music='music_s2.wav',logo=.1,whoosh=.35,ding=3.55,shadow=(45,745,495,875),
-         pops=[.12,.5,.65,.95,1.5,2.3,4.08])}[sys.argv[1]]
+     '2':dict(dur=7,vo=[('voiceover_osman_s2.mp3',.69)],music='music_s2.wav',logo=.1,whoosh=[.35],ding=[3.55],shadow=(45,745,495,875),
+         pops=[.12,.5,.65,.95,1.5,2.3,4.08])}
+A1,A2=CFG['1'],CFG['2']; J=A1['dur']   # joined version: scene 2 starts at J, background/logo/music run through
+CFG['join']=dict(dur=J+A2['dur'],vo=A1['vo']+[(f,J+a) for f,a in A2['vo']],music='music_join.wav',logo=A1['logo'],whoosh=[3.0,J-.5],ding=[6.06,J+3.55],
+    shadow=A1['shadow'],pops=A1['pops']+[J+p for p in A2['pops'] if p>.2])
+JOIN=sys.argv[1]=='join'; CFG=CFG[sys.argv[1]]
 D,OUT=sys.argv[2:4]; W,H,FPS=1080,1920,30; T=CFG['dur']; N=T*FPS; HERE=os.path.dirname(os.path.abspath(__file__)); random.seed(7)
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); r=np.hypot(xx-W/2,(yy-H*.52)*.8)/1000
 stops=[(0,(150,246,246)),(.38,(60,216,228)),(.75,(16,178,200)),(1.15,(6,138,168))]
@@ -26,7 +31,7 @@ def bg(t):
         for x,y,R,s,p in BK:
             cx=x*W/2+8*math.sin(t*s*2+p); cy=((y-t*.012*s*3)%1.1)*H/2; a=int(34+18*math.sin(t*1.6+p))
             d.ellipse((cx-R,cy-R,cx+R,cy+R),fill=a)
-    im=base*(1-.42*SH*min(1,t/.6)); L=np.clip(layer(rings,3)+layer(bok,2.5),0,1)
+    im=base*(1-.42*SH*(min(1,t/.6) if not JOIN or t<J-.4 else max(0,(J-t)/.4) if t<J else min(1,(t-J)/.6))); L=np.clip(layer(rings,3)+layer(bok,2.5),0,1)
     return im+(255-im)*L*.75
 LOGO=Image.open(os.path.join(HERE,'../kos-rumah-283k/assets/jubimas_logo.png')).convert('RGBA')
 def back(t,k=1.9): t=max(0.,min(1.,t))-1; return t*t*((k+1)*t+k)+1
@@ -39,20 +44,36 @@ def add_logo(im,t):
     sh=Image.new('L',(w+80,h+80)); sh.paste(lg.getchannel('A').point(lambda v:v*.38),(40,40)); sh=sh.filter(ImageFilter.GaussianBlur(9))
     pic.paste((0,50,70,255),(cx-w//2-40,cy-h//2-26),sh); pic.alpha_composite(lg,(cx-w//2,cy-h//2))
     return np.asarray(pic.convert('RGB'),np.float32)
+def load(i):
+    if not JOIN: return Image.open(os.path.join(D,f"{i:04d}.png")).convert('RGBA')
+    d1,d2=D.split(','); n1=J*FPS
+    if i>=n1: return Image.open(os.path.join(d2,f"{i-n1:04d}.png")).convert('RGBA')
+    f=Image.open(os.path.join(d1,f"{i:04d}.png")).convert('RGBA'); q=(i/FPS-(J-.45))/.45
+    if q<=0: return f
+    s=max(0.,1+.35*q-1.35*q**2.2)          # tiny swell, then shrink away
+    if s<.02: return Image.new('RGBA',(W,H))
+    cx,cy=W/2,H*.56
+    p=f.convert('RGBa').transform((W,H),Image.AFFINE,(1/s,0,cx-cx/s,0,1/s,cy-cy/s),Image.BICUBIC).convert('RGBA')   # premultiplied: clean edges
+    return p
 def frame(i):
-    f=np.asarray(Image.open(os.path.join(D,f"{i:04d}.png")).convert('RGBA').resize((W,H),Image.LANCZOS),np.float32)
+    f=np.asarray(load(i).resize((W,H),Image.LANCZOS),np.float32)
     a=f[...,3:]/255; im=bg(i/FPS)*(1-a)+f[...,:3]*a; im=add_logo(im,i/FPS)
     return np.clip(im+np.random.default_rng(i).uniform(-.5,.5,im.shape),0,255).round().astype(np.uint8)  # dither against banding
 if len(sys.argv)>4: Image.fromarray(frame(int(sys.argv[5]))).save(sys.argv[4]); sys.exit()
 A=os.path.join(HERE,'audio'); pops=CFG['pops']
-inp=['-i',f"{A}/{CFG['vo']}",'-i',f"{A}/{CFG['music']}",'-i',f'{A}/pop.mp3','-i',f'{A}/whoosh.mp3','-i',f'{A}/airpop.mp3']
-fc=[f"[1:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5,aresample=48000,adelay={int(CFG['vo_at']*1000)}:all=1,apad,atrim=0:{T},asplit[vo][key]",
-    f"[2:a]aresample=48000,atrim=0:{T},afade=t=in:d=0.15,afade=t=out:st={T-.9}:d=0.9,volume=0.62[m0]","[m0][key]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=300[m]",
-    f"[3:a]aresample=48000,aformat=channel_layouts=stereo,asplit={len(pops)}"+''.join(f'[q{i}]' for i in range(len(pops)))]
-lab=''
-for i,p in enumerate(pops): ms=int(max(0,p-.05)*1000); fc.append(f"[q{i}]adelay={ms}:all=1,volume=0.16[p{i}]"); lab+=f'[p{i}]'
-fc+=["[4:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.22[w]","[5:a]aresample=48000,aformat=channel_layouts=stereo,asplit[x0][x1]",f"[x0]adelay={int(CFG['whoosh']*1000)}:all=1,volume=0.3[a0]",f"[x1]adelay={int(CFG['ding']*1000)}:all=1,volume=0.4[a1]"]
-fc.append(f"[vo][m]{lab}[w][a0][a1]amix=inputs={5+len(pops)}:normalize=0:duration=longest,alimiter=limit=0.89:level=0,apad,atrim=0:{T}[a]")
+nv=len(CFG['vo']); st="aresample=48000,aformat=channel_layouts=stereo"
+inp=[]
+for f in [v[0] for v in CFG['vo']]+[CFG['music'],'pop.mp3','whoosh.mp3','airpop.mp3']: inp+=['-i',os.path.join(A,f)]
+fc=[]; lab=''; cnt=[0]
+for i,(_,at) in enumerate(CFG['vo']): fc.append(f"[{1+i}:a]{st},loudnorm=I=-15:TP=-1.5,aresample=48000,adelay={int(at*1000)}:all=1,apad,atrim=0:{T}[v{i}]")
+fc.append(''.join(f'[v{i}]' for i in range(nv))+f"amix=inputs={nv}:normalize=0,asplit[vo][key]")
+fc+=[f"[{nv+1}:a]aresample=48000,atrim=0:{T},afade=t=in:d=0.15,afade=t=out:st={T-.9}:d=0.9,volume=0.62[m0]","[m0][key]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=300[m]"]
+for src,times,vol in ((nv+2,[max(0,p-.05) for p in pops],.16),(nv+3,CFG['whoosh'],.3),(nv+4,CFG['ding'],.4)):
+    tag=f"s{src}_{int(vol*100)}_"
+    ts=times+([0] if src==nv+3 else []); n=len(ts)   # plus a soft opening whoosh
+    fc.append(f"[{src}:a]{st},asplit={n}"+''.join(f'[{tag}q{i}]' for i in range(n)))
+    for i,x in enumerate(ts): fc.append(f"[{tag}q{i}]adelay={int(x*1000)}:all=1,volume={vol if x or src!=nv+3 else .22}[{tag}p{i}]"); lab+=f'[{tag}p{i}]'; cnt[0]+=1
+fc.append(f"[vo][m]{lab}amix=inputs={2+cnt[0]}:normalize=0:duration=longest,alimiter=limit=0.89:level=0,apad,atrim=0:{T}[a]")
 p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',*inp,'-filter_complex',';'.join(fc),'-map','0:v','-map','[a]',
  '-c:v','libx264','-crf','16','-preset','medium','-vf','scale=out_color_matrix=bt709:out_range=tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-t',str(T),'-movflags','+faststart',OUT],stdin=subprocess.PIPE)
 from multiprocessing import Pool

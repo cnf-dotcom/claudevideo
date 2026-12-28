@@ -9,6 +9,7 @@ Script: "Hi semua! Kami ingin jelaskan satu perkara. Kami merupakan pemaju harta
 - `pemaju_hartanah_9s.mp4`: female voice, no logo
 - `scene2_kunci_harga_tapak.mp4`: scene 2 (7 s), one house with golden key, green checkmark and price tag, male voice.
   Script: "Kami menjual rumah baharu terus daripada pemaju, dengan harga tapak!"
+- `jubimas_gabungan_16s.mp4`: scenes 1 and 2 joined, with one continuous background, logo and music
 - `kit.py`: shared Blender/Cycles kit (materials, house, props, pop-up animation, signs, lights, render)
 - `scene.py`, `scene2.py`: layout and timeline of each scene
 - `compose.py`: turquoise background, glowing circles, logo, audio mix, encode (settings per scene at the top)
@@ -20,3 +21,4 @@ Rebuild (Python 3.13, `pip install bpy pillow numpy edge-tts`, plus ffmpeg):
 
     python scene.py FRAMES1 0 270 1 100 10 && python compose.py 1 FRAMES1 pemaju_hartanah_9s_lelaki.mp4
     python scene2.py FRAMES2 0 210 1 100 10 && python compose.py 2 FRAMES2 scene2_kunci_harga_tapak.mp4
+    python compose.py join FRAMES1,FRAMES2 jubimas_gabungan_16s.mp4
