@@ -23,8 +23,8 @@
  "t_offset": 20,
  "voice_delay_ms": 600,
  "cues": {
-  "key": 2.3,
-  "check": 3.94,
+  "key": 2.32,
+  "check": 4.1,
   "tag": 5.89
  },
  "title": {
@@ -45,79 +45,79 @@
    "DENGAN PEMAJU"
   ],
   "pill": "Harga Yang Ditawarkan",
-  "t": 3.79,
-  "t_pill": 6.04
+  "t": 3.95,
+  "t_pill": 6.02
  },
  "subs": [
   {
    "words": [
     [
      "Lebih",
-     0.67
+     0.69
     ],
     [
      "menarik,",
-     0.9
+     0.98
     ]
    ],
-   "end": 1.6
+   "end": 1.81
   },
   {
    "words": [
     [
      "anda",
-     1.65
+     1.86
     ],
     [
      "boleh",
-     2.0
+     2.05
     ],
     [
      "memiliki",
-     2.3
+     2.32
     ]
    ],
-   "end": 2.87
+   "end": 2.91
   },
   {
    "words": [
     [
      "rumah",
-     2.92
+     2.96
     ],
     [
      "baharu",
-     3.1
+     3.16
     ]
    ],
-   "end": 3.57
+   "end": 3.71
   },
   {
    "words": [
     [
      "dengan",
-     3.62
+     3.76
     ],
     [
      "berurusan",
-     3.84
+     4.0
     ],
     [
      "terus",
-     4.56
+     4.7
     ]
    ],
-   "end": 4.83
+   "end": 4.93
   },
   {
    "words": [
     [
      "bersama",
-     4.88
+     4.98
     ],
     [
      "kami",
-     5.48
+     5.52
     ]
    ],
    "end": 5.73
@@ -130,15 +130,15 @@
     ],
     [
      "harga",
-     6.04
+     6.02
     ],
     [
      "yang",
-     6.54
+     6.48
     ],
     [
      "ditawarkan!",
-     6.66
+     6.58
     ]
    ],
    "end": 8.6

@@ -14,8 +14,8 @@ Rebuild:
     node composite.js clip1 F3D JPG
     ./mux.sh JPG clip1/voiceover.wav MUSIC.wav clip1/clip1_pengenalan_pemaju.mp4 10 250
 
-Clip 2 ("Bukan Ejen") uses `scene2.py`, which starts on clip 1's last frame, with `clip2/timing.json` and `clip2/voiceover.wav` (voice delay 200 ms; "REN" is spoken as one word).
-`voice.py` generates and transcribes takes of the shared voice.
+Clip 2 ("Bukan Ejen") uses `scene2.py`, which starts on clip 1's last frame, with `clip2/timing.json` and `clip2/voiceover.wav` (voice delay 150 ms; "REN" is spoken as one word).
+`voice.py` generates and transcribes takes of the shared soft, relaxed voice (seed 11); `soften.sh` warms the tone and sets the tempo (1.07 for clip 2, 1 for the rest). Clip 1 is generated with "Hai semua!" so the greeting is pronounced correctly, while the subtitle reads "Hi semua!".
 
 Clip 3 ("Harga Pemaju") uses `scene3.py` with `clip3/timing.json` and `clip3/voiceover.wav` (voice delay 600 ms). Pass `10*(clip-1)` as the last `mux.sh` argument so the music stays continuous.
 

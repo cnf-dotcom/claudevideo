@@ -21,20 +21,20 @@
   ]
  },
  "t_offset": 10,
- "voice_delay_ms": 200,
+ "voice_delay_ms": 150,
  "cues": {
   "ren_in": 0.12,
   "ejen_in": 0.3,
   "broker_in": 0.48,
-  "ren_x": 0.8,
-  "ejen_x": 1.39,
-  "broker_x": 2.08,
-  "out": 2.98,
-  "pemaju": 3.43,
-  "pembeli": 5.84,
-  "link": 6.69,
-  "key": 7.07,
-  "house": 8.54
+  "ren_x": 0.87,
+  "ejen_x": 1.65,
+  "broker_x": 2.33,
+  "out": 3.22,
+  "pemaju": 3.67,
+  "pembeli": 5.93,
+  "link": 6.65,
+  "key": 7.1,
+  "house": 8.6
  },
  "title": {
   "line1": "PEMAJU HARTANAH",
@@ -46,155 +46,155 @@
  "crosses": [
   {
    "text": "BUKAN REN",
-   "t": 0.62
+   "t": 0.69
   },
   {
    "text": "BUKAN EJEN",
-   "t": 1.24
+   "t": 1.5
   },
   {
    "text": "BUKAN BROKER",
-   "t": 1.88
+   "t": 2.13
   }
  ],
  "final": {
   "line1": "TERUS DENGAN",
   "line2": "PEMAJU",
-  "t": 3.53
+  "t": 3.77
  },
  "subs": [
   {
    "words": [
     [
      "Kami",
-     0.2
+     0.23
     ],
     [
      "bukan",
-     0.43
+     0.45
     ],
     [
      "REN,",
-     0.62
+     0.69
     ]
    ],
-   "end": 1.19
+   "end": 1.45
   },
   {
    "words": [
     [
      "ejen",
-     1.24
-    ],
-    [
-     "mahupun",
      1.5
     ],
     [
+     "mahupun",
+     1.85
+    ],
+    [
      "broker",
-     1.88
+     2.13
     ],
     [
      "hartanah.",
-     2.16
+     2.39
     ]
    ],
-   "end": 2.93
+   "end": 3.17
   },
   {
    "words": [
     [
      "Kami",
-     2.98
+     3.22
     ],
     [
      "merupakan",
-     3.37
+     3.47
     ],
     [
      "pihak",
-     3.77
+     3.84
     ]
    ],
-   "end": 4.04
+   "end": 4.08
   },
   {
    "words": [
     [
      "pemaju",
-     4.09
+     4.13
     ],
     [
      "sendiri.",
-     4.41
+     4.47
     ]
    ],
-   "end": 5.02
+   "end": 5.19
   },
   {
    "words": [
     [
      "Jadi,",
-     5.07
+     5.24
     ],
     [
      "anda",
-     5.84
+     5.93
     ],
     [
      "berurusan",
-     6.09
+     6.13
     ]
    ],
-   "end": 6.64
+   "end": 6.6
   },
   {
    "words": [
     [
      "secara",
-     6.69
+     6.65
     ],
     [
      "terus",
-     6.92
+     6.95
     ],
     [
      "dengan",
-     7.18
+     7.23
     ],
     [
      "pemaju",
-     7.48
+     7.46
     ]
    ],
-   "end": 7.9
+   "end": 7.91
   },
   {
    "words": [
     [
      "untuk",
-     7.95
+     7.96
     ],
     [
      "mendapatkan",
-     8.18
+     8.17
     ]
    ],
-   "end": 8.64
+   "end": 8.7
   },
   {
    "words": [
     [
      "rumah",
-     8.69
+     8.75
     ],
     [
      "idaman",
-     8.82
+     8.88
     ],
     [
      "anda.",
-     9.16
+     9.2
     ]
    ],
    "end": 10.1

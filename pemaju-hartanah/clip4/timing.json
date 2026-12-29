@@ -23,8 +23,8 @@
  "t_offset": 30,
  "voice_delay_ms": 800,
  "cues": {
-  "phone": 1.63,
-  "msg": 3.82,
+  "phone": 1.81,
+  "msg": 3.57,
   "end": 7.0
  },
  "title": {
@@ -50,8 +50,8 @@
     "RUMAH BAHARU?"
    ],
    "size": 100,
-   "t": 1.18,
-   "out": 3.42
+   "t": 1.26,
+   "out": 3.17
   },
   {
    "lines": [
@@ -61,8 +61,8 @@
    "pill": "UNTUK MAKLUMAT LANJUT!",
    "pill_size": 62,
    "pulse": true,
-   "t": 3.77,
-   "t_pill": 4.59
+   "t": 3.52,
+   "t_pill": 4.12
   }
  ],
  "subs": [
@@ -70,62 +70,62 @@
    "words": [
     [
      "Kalau",
-     0.8
+     0.85
     ],
     [
      "anda",
-     1.0
+     1.05
     ],
     [
      "sedang",
-     1.28
+     1.36
     ],
     [
      "mencari",
-     1.68
+     1.86
     ]
    ],
-   "end": 1.99
+   "end": 2.19
   },
   {
    "words": [
     [
      "rumah",
-     2.04
+     2.24
     ],
     [
      "baharu,",
-     2.24
+     2.46
     ]
    ],
-   "end": 3.24
+   "end": 3.47
   },
   {
    "words": [
     [
      "hubungi",
-     3.77
+     3.52
     ],
     [
      "kami",
-     4.39
+     3.9
     ]
    ],
-   "end": 4.54
+   "end": 4.07
   },
   {
    "words": [
     [
      "untuk",
-     4.59
+     4.12
     ],
     [
      "maklumat",
-     5.01
+     4.5
     ],
     [
      "lanjut!",
-     5.51
+     5.1
     ]
    ],
    "end": 7.0
