@@ -1,0 +1,167 @@
+{
+ "camera": {
+  "dur": 10,
+  "az": [
+   -34,
+   -16
+  ],
+  "el": [
+   17,
+   10.5
+  ],
+  "dist": [
+   63,
+   56
+  ],
+  "hfov": 29,
+  "target": [
+   0,
+   0,
+   2.4
+  ]
+ },
+ "cues": {
+  "pin": 3.4,
+  "key": 7.95
+ },
+ "icons": {
+  "pin": {
+   "pos": [
+    -4.6,
+    1.5,
+    10.6
+   ],
+   "scale": 1.1,
+   "yaw": -0.4
+  },
+  "key": {
+   "pos": [
+    4.4,
+    -1.5,
+    12.0
+   ],
+   "scale": 0.95,
+   "yaw": -0.4,
+   "tilt": 28
+  }
+ },
+ "voice_delay_ms": 250,
+ "title": {
+  "line1": "PEMAJU HARTANAH",
+  "line2": "Rumah Baharu Terus Kepada Pembeli",
+  "t1": 3.55,
+  "t2": 6.9
+ },
+ "subs": [
+  {
+   "words": [
+    [
+     "Hi",
+     0.25
+    ],
+    [
+     "semua!",
+     0.35
+    ]
+   ],
+   "end": 1.07
+  },
+  {
+   "words": [
+    [
+     "Untuk",
+     1.13
+    ],
+    [
+     "pengetahuan",
+     1.55
+    ],
+    [
+     "anda,",
+     2.29
+    ]
+   ],
+   "end": 2.81
+  },
+  {
+   "words": [
+    [
+     "kami",
+     2.87
+    ],
+    [
+     "adalah",
+     3.29
+    ],
+    [
+     "pihak",
+     3.59
+    ],
+    [
+     "pemaju",
+     4.21
+    ],
+    [
+     "hartanah",
+     4.61
+    ]
+   ],
+   "end": 5.09
+  },
+  {
+   "words": [
+    [
+     "yang",
+     5.15
+    ],
+    [
+     "membangunkan",
+     5.27
+    ],
+    [
+     "dan",
+     6.11
+    ],
+    [
+     "menjual",
+     6.55
+    ]
+   ],
+   "end": 6.93
+  },
+  {
+   "words": [
+    [
+     "rumah",
+     6.99
+    ],
+    [
+     "baharu",
+     7.17
+    ],
+    [
+     "secara",
+     7.65
+    ],
+    [
+     "terus",
+     8.03
+    ]
+   ],
+   "end": 8.27
+  },
+  {
+   "words": [
+    [
+     "kepada",
+     8.33
+    ],
+    [
+     "pembeli.",
+     8.57
+    ]
+   ],
+   "end": 10.1
+  }
+ ]
+}

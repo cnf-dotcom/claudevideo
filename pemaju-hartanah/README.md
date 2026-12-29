@@ -1,0 +1,15 @@
+# Pemaju hartanah: 3D marketing video (clip 1 of 4)
+
+Vertical 1080x1920, 30 fps, 10 s per clip. All clips share one 3D world, background, voice and palette.
+
+- `scene.py`: Blender (bpy) scene and animation; houses follow the developer's reference photo
+- `overlay.html` + `composite.js`: blue background, titles and word-synced Malay subtitles (Playwright)
+- `mux.sh`: voice-over, ducked music and final encode
+- `clip1/timing.json`: camera, cues, titles and subtitles
+- `clip1/voiceover.wav`: Malay female voice (Chatterbox Multilingual, `ms`)
+
+Rebuild:
+
+    python scene.py F3D --clip clip1/timing.json --frames 0-299 --size 900x1600 --spp 16
+    node composite.js clip1 F3D JPG
+    ./mux.sh JPG clip1/voiceover.wav MUSIC.wav clip1/clip1_pengenalan_pemaju.mp4 10 250
