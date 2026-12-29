@@ -21,18 +21,25 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#0a4fc0
 #t1{font-weight:900;font-size:91px;line-height:1.08;color:#fff;letter-spacing:-.5px;white-space:nowrap;text-shadow:0 5px 0 #0a3f9e,0 14px 30px rgba(3,28,84,.45)}
 #t1 span{display:inline-block}
 #t2{display:inline-block;margin-top:26px;padding:17px 38px 15px;border-radius:26px;background:#ffc928;color:#08306f;font-weight:800;font-size:45px;line-height:1.2;white-space:nowrap;box-shadow:0 12px 30px rgba(3,28,84,.35)}
+#title2,#title3{position:absolute;left:60px;right:60px;top:206px;text-align:center}
+.bk{display:flex;align-items:center;justify-content:center;gap:24px;font-weight:900;font-size:88px;line-height:1.2;color:#fff;white-space:nowrap;text-shadow:0 5px 0 #0a3f9e,0 14px 30px rgba(3,28,84,.45)}
+.bk svg{width:78px;height:78px;flex:none;filter:drop-shadow(0 6px 10px rgba(3,28,84,.4))}
+#f1{font-weight:900;font-size:92px;line-height:1.1;color:#fff;white-space:nowrap;text-shadow:0 5px 0 #0a3f9e,0 14px 30px rgba(3,28,84,.45)}
+#f2{display:inline-block;margin-top:18px;padding:12px 52px 8px;border-radius:30px;background:#ffc928;color:#08306f;font-weight:900;font-size:112px;line-height:1.15;box-shadow:0 12px 30px rgba(3,28,84,.35)}
 #sub{position:absolute;left:90px;right:90px;top:1450px;text-align:center}
 #sub div{display:inline-block;padding:20px 34px 18px;border-radius:26px;background:rgba(5,30,82,.86);color:#fff;font-weight:700;font-size:56px;line-height:1.28;text-wrap:balance}
 #sub b{font-weight:700}
 </style>
 <div id="stage"><div id="bg"></div><div id="rays"><i></i></div><div id="glow"></div><div id="dots"></div><div id="shadow"></div><img id="r3d">
-<div id="title"><div id="t1"></div><div id="t2"></div></div><div id="sub"></div></div>
+<div id="title"><div id="t1"></div><div id="t2"></div></div><div id="title2"></div><div id="title3"><div id="f1"></div><div id="f2"></div></div><div id="sub"></div></div>
 <script>
 const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const back=(p,s=1.6)=>{p=cl(p);return 1+(s+1)*(p-1)**3+s*(p-1)**2},cub=p=>1-(1-cl(p))**3;
 let C,dots=[];
 window.init=c=>{C=c;
   $('t1').innerHTML=c.title.line1.split(' ').map(w=>`<span>${w}</span>`).join(' ');$('t2').textContent=c.title.line2;
+  (c.crosses||[]).forEach(l=>{const d=document.createElement('div');d.className='bk';d.innerHTML='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#fff"/><circle cx="20" cy="20" r="16.5" fill="#e5202b"/><path d="M13 13L27 27M27 13L13 27" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span></span>';d.lastChild.textContent=l.text;$('title2').append(d)});
+  if(c.final){$('f1').textContent=c.final.line1;$('f2').textContent=c.final.line2}else $('title3').style.display='none';
   let r=11;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
   for(let k=0;k<26;k++){const d=document.createElement('div');d.className='dot';const s=8+rnd()*22;d.style.width=d.style.height=s+'px';$('dots').append(d);dots.push({d,x:rnd()*1080,y:rnd()*1920,v:14+rnd()*26,p:rnd()*6.28})}
   return document.fonts.load('900 40px P').then(()=>Promise.all([600,700,800].map(w=>document.fonts.load(w+' 40px P'))))};
@@ -41,9 +48,13 @@ window.seek=(t,src)=>{
   $('rays').firstChild.style.transform=`rotate(${T*3.2}deg)`;
   $('glow').style.transform=`translate(${Math.sin(T*.6)*70}px,${Math.cos(T*.5)*40}px) scale(${1+.08*Math.sin(T*.9)})`;$('glow').style.opacity=.75+.25*Math.sin(T*1.1);
   dots.forEach(o=>{const y=((o.y-o.v*T)%1920+1920)%1920;o.d.style.transform=`translate(${o.x+18*Math.sin(T*.8+o.p)}px,${y}px)`;o.d.style.opacity=.35+.3*Math.sin(T*1.6+o.p)});
-  const s=cub((t+.35)/.8);$('shadow').style.transform=`scale(${s})`;$('shadow').style.opacity=s;
+  const s=cub((T+.35)/.8);$('shadow').style.transform=`scale(${s})`;$('shadow').style.opacity=s;
   [...$('t1').children].forEach((e,k)=>{const p=(t-C.title.t1-k*.13)/.55;e.style.opacity=cl(p*3);e.style.transform=`translateY(${(1-back(p))*70}px) scale(${.6+.4*back(p)})`});
   {const p=(t-C.title.t2)/.55;$('t2').style.opacity=cl(p*3);$('t2').style.transform=`scale(${Math.max(.01,.5+.5*back(p))})`}
+  if(C.title.out!=null){const q=cl((t-C.title.out)/.28);$('title').style.opacity=1-q;$('title').style.transform=`translateY(${-60*q*q}px)`}
+  (C.crosses||[]).forEach((l,k)=>{const e=$('title2').children[k],p=(t-l.t)/.45;e.style.opacity=cl(p*3);e.style.transform=`translateX(${(1-back(p))*-90}px) scale(${.7+.3*back(p)})`});
+  if(C.final){const q=cl((t-C.final.t+.3)/.28);$('title2').style.opacity=1-q;$('title2').style.transform=`translateY(${-60*q*q}px)`;
+    [['f1',0],['f2',.3]].forEach(([i,d])=>{const p=(t-C.final.t-d)/.5;$(i).style.opacity=cl(p*3);$(i).style.transform=`scale(${Math.max(.01,.5+.5*back(p))})`})}
   let h='';for(const l of C.subs){const a=l.words[0][1]-.06,b=l.end;if(t>=a&&t<b){
     const p=cl((t-a)/.16);h=`<div style="opacity:${cub(p)};transform:scale(${.92+.08*cub(p)})">`+l.words.map(w=>`<b style="color:${t>=w[1]-.03?'#ffd54a':'#fff'}">${w[0]}</b>`).join(' ')+'</div>'}}
   $('sub').innerHTML=h;

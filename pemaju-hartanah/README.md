@@ -13,3 +13,6 @@ Rebuild:
     python scene.py F3D --clip clip1/timing.json --frames 0-299 --size 900x1600 --spp 16
     node composite.js clip1 F3D JPG
     ./mux.sh JPG clip1/voiceover.wav MUSIC.wav clip1/clip1_pengenalan_pemaju.mp4 10 250
+
+Clip 2 ("Bukan Ejen") uses `scene2.py`, which starts on clip 1's last frame, with `clip2/timing.json` and `clip2/voiceover.wav` (voice delay 200 ms).
+`voice.py` generates and transcribes takes of the shared voice.

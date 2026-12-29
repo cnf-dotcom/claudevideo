@@ -1,0 +1,203 @@
+{
+ "camera": {
+  "dur": 10,
+  "az": [
+   -5,
+   5
+  ],
+  "el": [
+   9,
+   8
+  ],
+  "dist": [
+   57,
+   56
+  ],
+  "hfov": 29,
+  "target": [
+   0,
+   0,
+   4.4
+  ]
+ },
+ "t_offset": 10,
+ "voice_delay_ms": 200,
+ "cues": {
+  "ren_in": 0.12,
+  "ejen_in": 0.3,
+  "broker_in": 0.48,
+  "ren_x": 0.8,
+  "ejen_x": 1.39,
+  "broker_x": 2.08,
+  "out": 2.98,
+  "pemaju": 3.43,
+  "pembeli": 5.84,
+  "link": 6.69,
+  "key": 7.07,
+  "house": 8.54
+ },
+ "title": {
+  "line1": "PEMAJU HARTANAH",
+  "line2": "Rumah Baharu Terus Kepada Pembeli",
+  "t1": -5,
+  "t2": -5,
+  "out": 0.02
+ },
+ "crosses": [
+  {
+   "text": "BUKAN REN",
+   "t": 0.62
+  },
+  {
+   "text": "BUKAN EJEN",
+   "t": 1.24
+  },
+  {
+   "text": "BUKAN BROKER",
+   "t": 1.88
+  }
+ ],
+ "final": {
+  "line1": "TERUS DENGAN",
+  "line2": "PEMAJU",
+  "t": 3.53
+ },
+ "subs": [
+  {
+   "words": [
+    [
+     "Kami",
+     0.2
+    ],
+    [
+     "bukan",
+     0.43
+    ],
+    [
+     "REN,",
+     0.62
+    ]
+   ],
+   "end": 1.19
+  },
+  {
+   "words": [
+    [
+     "ejen",
+     1.24
+    ],
+    [
+     "mahupun",
+     1.5
+    ],
+    [
+     "broker",
+     1.88
+    ],
+    [
+     "hartanah.",
+     2.16
+    ]
+   ],
+   "end": 2.93
+  },
+  {
+   "words": [
+    [
+     "Kami",
+     2.98
+    ],
+    [
+     "merupakan",
+     3.37
+    ],
+    [
+     "pihak",
+     3.77
+    ]
+   ],
+   "end": 4.04
+  },
+  {
+   "words": [
+    [
+     "pemaju",
+     4.09
+    ],
+    [
+     "sendiri.",
+     4.41
+    ]
+   ],
+   "end": 5.02
+  },
+  {
+   "words": [
+    [
+     "Jadi,",
+     5.07
+    ],
+    [
+     "anda",
+     5.84
+    ],
+    [
+     "berurusan",
+     6.09
+    ]
+   ],
+   "end": 6.64
+  },
+  {
+   "words": [
+    [
+     "secara",
+     6.69
+    ],
+    [
+     "terus",
+     6.92
+    ],
+    [
+     "dengan",
+     7.18
+    ],
+    [
+     "pemaju",
+     7.48
+    ]
+   ],
+   "end": 7.9
+  },
+  {
+   "words": [
+    [
+     "untuk",
+     7.95
+    ],
+    [
+     "mendapatkan",
+     8.18
+    ]
+   ],
+   "end": 8.64
+  },
+  {
+   "words": [
+    [
+     "rumah",
+     8.69
+    ],
+    [
+     "idaman",
+     8.82
+    ],
+    [
+     "anda.",
+     9.16
+    ]
+   ],
+   "end": 10.1
+  }
+ ]
+}

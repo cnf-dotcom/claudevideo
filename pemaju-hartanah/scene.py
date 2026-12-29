@@ -336,10 +336,10 @@ def apply(t, cfg):
     co = bpy.context.scene.camera; co.location = tg+Vector((math.sin(az)*math.cos(el), -math.cos(az)*math.cos(el), math.sin(el)))*d
     co.rotation_euler = (tg-co.location).to_track_quat("-Z", "Y").to_euler(); co.data.angle = math.radians(c["hfov"])
 
-if __name__ == "__main__":
+def main(build_fn, apply_fn):
     ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--clip", required=True); ap.add_argument("--frames", default="0-299")
     ap.add_argument("--size", default="720x1280"); ap.add_argument("--spp", type=int, default=32); A = ap.parse_args()
-    cfg = json.load(open(A.clip)); build(); sc = bpy.context.scene; r = sc.render; r.engine = "CYCLES"
+    cfg = json.load(open(A.clip)); build_fn(); sc = bpy.context.scene; r = sc.render; r.engine = "CYCLES"
     r.resolution_x, r.resolution_y = map(int, A.size.split("x")); r.film_transparent = True; r.use_persistent_data = True
     cy = sc.cycles; cy.samples = A.spp; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .04; cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"
     cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 0; cy.caustics_reflective = False; cy.seed = 3
@@ -350,4 +350,7 @@ if __name__ == "__main__":
     for f in fr:
         fp = os.path.abspath(f"{A.out}/{f:04d}.png")
         if os.path.exists(fp): continue
-        apply(f/30, cfg); r.filepath = fp; bpy.ops.render.render(write_still=True)
+        apply_fn(f/30, cfg); r.filepath = fp; bpy.ops.render.render(write_still=True)
+
+if __name__ == "__main__":
+    main(build, apply)
