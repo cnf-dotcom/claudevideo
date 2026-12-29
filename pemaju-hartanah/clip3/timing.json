@@ -1,0 +1,147 @@
+{
+ "camera": {
+  "dur": 10,
+  "az": [
+   -4,
+   -15
+  ],
+  "el": [
+   10,
+   9
+  ],
+  "dist": [
+   57,
+   55
+  ],
+  "hfov": 29,
+  "target": [
+   0,
+   0,
+   4.6
+  ]
+ },
+ "t_offset": 20,
+ "voice_delay_ms": 600,
+ "cues": {
+  "key": 2.3,
+  "check": 3.94,
+  "tag": 5.89
+ },
+ "title": {
+  "line1": "",
+  "line2": "",
+  "t1": 99,
+  "t2": 99
+ },
+ "final": {
+  "line1": "TERUS DENGAN",
+  "line2": "PEMAJU",
+  "t": -5,
+  "out": 0.02
+ },
+ "head": {
+  "lines": [
+   "BERURUSAN TERUS",
+   "DENGAN PEMAJU"
+  ],
+  "pill": "Harga Yang Ditawarkan",
+  "t": 3.79,
+  "t_pill": 6.04
+ },
+ "subs": [
+  {
+   "words": [
+    [
+     "Lebih",
+     0.67
+    ],
+    [
+     "menarik,",
+     0.9
+    ]
+   ],
+   "end": 1.6
+  },
+  {
+   "words": [
+    [
+     "anda",
+     1.65
+    ],
+    [
+     "boleh",
+     2.0
+    ],
+    [
+     "memiliki",
+     2.3
+    ]
+   ],
+   "end": 2.87
+  },
+  {
+   "words": [
+    [
+     "rumah",
+     2.92
+    ],
+    [
+     "baharu",
+     3.1
+    ]
+   ],
+   "end": 3.57
+  },
+  {
+   "words": [
+    [
+     "dengan",
+     3.62
+    ],
+    [
+     "berurusan",
+     3.84
+    ],
+    [
+     "terus",
+     4.56
+    ]
+   ],
+   "end": 4.83
+  },
+  {
+   "words": [
+    [
+     "bersama",
+     4.88
+    ],
+    [
+     "kami",
+     5.48
+    ]
+   ],
+   "end": 5.73
+  },
+  {
+   "words": [
+    [
+     "pada",
+     5.78
+    ],
+    [
+     "harga",
+     6.04
+    ],
+    [
+     "yang",
+     6.54
+    ],
+    [
+     "ditawarkan!",
+     6.66
+    ]
+   ],
+   "end": 8.6
+  }
+ ]
+}
