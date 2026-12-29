@@ -1,10 +1,11 @@
 """Clip 3, "Harga Pemaju": starts on clip 2's last frame; the terrace row grows back to full size, then key, checkmark and price tag pop up."""
-import bpy, math, json
+import bpy, math, json, os
 from mathutils import Vector
 import scene as S, scene2 as S2
 from scene import mat, group, mesh, G, M, back, cubic, smooth
 from scene2 import prism, rrect, disc, text, bar, show, inback, HERE
 C2 = json.load(open(f"{HERE}/clip2/timing.json"))
+LZ = float(os.environ.get("LZ", "1"))                             # lawn height factor; .9 keeps the lawn below the driveway while it pops in
 STARS = [(-4.6, 13.6, .55), (4.7, 13.2, .45), (-4.9, 9.3, .4), (5.0, 9.6, .5), (-9.6, 11.6, .4), (9.9, 11.4, .45), (-6.0, 6.9, .3), (6.6, 6.6, .32)]
 
 def build():
@@ -36,6 +37,7 @@ def apply(t, cfg):
         house = n == "roof" or n.startswith("unit"); k = 1 if house else pop(t, .45 if n == "lawn" else .75 if n == "path" else .85+.35*(g["t0"]-1.3), .6, .8 if n in ("lawn", "path") else 1.7)
         o.hide_render = k < .02
         if not house: o.scale = (max(k, .001),)*3
+        if n == "lawn": o.scale.z = min(k, 1)*LZ
         for c in o.children:
             c.hide_render = k < .02
             if c.type == "LIGHT": c.data.energy = 85*s*s
