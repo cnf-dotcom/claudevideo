@@ -1,0 +1,134 @@
+{
+ "camera": {
+  "dur": 10,
+  "az": [
+   -15,
+   -9
+  ],
+  "el": [
+   9,
+   10
+  ],
+  "dist": [
+   55.5,
+   53
+  ],
+  "hfov": 29,
+  "target": [
+   0,
+   0,
+   4.6
+  ]
+ },
+ "t_offset": 30,
+ "voice_delay_ms": 800,
+ "cues": {
+  "phone": 1.63,
+  "msg": 3.82,
+  "end": 7.0
+ },
+ "title": {
+  "line1": "",
+  "line2": "",
+  "t1": 99,
+  "t2": 99
+ },
+ "heads": [
+  {
+   "lines": [
+    "BERURUSAN TERUS",
+    "DENGAN PEMAJU"
+   ],
+   "pill": "Harga Yang Ditawarkan",
+   "t": -5,
+   "t_pill": -5,
+   "out": 0.02
+  },
+  {
+   "lines": [
+    "SEDANG MENCARI",
+    "RUMAH BAHARU?"
+   ],
+   "size": 100,
+   "t": 1.18,
+   "out": 3.42
+  },
+  {
+   "lines": [
+    "HUBUNGI KAMI"
+   ],
+   "size": 122,
+   "pill": "UNTUK MAKLUMAT LANJUT!",
+   "pill_size": 62,
+   "pulse": true,
+   "t": 3.77,
+   "t_pill": 4.59
+  }
+ ],
+ "subs": [
+  {
+   "words": [
+    [
+     "Kalau",
+     0.8
+    ],
+    [
+     "anda",
+     1.0
+    ],
+    [
+     "sedang",
+     1.28
+    ],
+    [
+     "mencari",
+     1.68
+    ]
+   ],
+   "end": 1.99
+  },
+  {
+   "words": [
+    [
+     "rumah",
+     2.04
+    ],
+    [
+     "baharu,",
+     2.24
+    ]
+   ],
+   "end": 3.24
+  },
+  {
+   "words": [
+    [
+     "hubungi",
+     3.77
+    ],
+    [
+     "kami",
+     4.39
+    ]
+   ],
+   "end": 4.54
+  },
+  {
+   "words": [
+    [
+     "untuk",
+     4.59
+    ],
+    [
+     "maklumat",
+     5.01
+    ],
+    [
+     "lanjut!",
+     5.51
+    ]
+   ],
+   "end": 7.0
+  }
+ ]
+}

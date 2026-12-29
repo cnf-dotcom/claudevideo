@@ -26,15 +26,15 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#0a4fc0
 .bk svg{width:78px;height:78px;flex:none;filter:drop-shadow(0 6px 10px rgba(3,28,84,.4))}
 #f1{font-weight:900;font-size:92px;line-height:1.1;color:#fff;white-space:nowrap;text-shadow:0 5px 0 #0a3f9e,0 14px 30px rgba(3,28,84,.45)}
 #f2{display:inline-block;margin-top:18px;padding:12px 52px 8px;border-radius:30px;background:#ffc928;color:#08306f;font-weight:900;font-size:112px;line-height:1.15;box-shadow:0 12px 30px rgba(3,28,84,.35)}
-#head{position:absolute;left:50px;right:50px;top:196px;text-align:center}
-#head p{font-weight:900;font-size:90px;line-height:1.12;color:#fff;white-space:nowrap;text-shadow:0 5px 0 #0a3f9e,0 14px 30px rgba(3,28,84,.45)}
-#hp{display:inline-block;margin-top:22px;padding:15px 44px 12px;border-radius:28px;background:#ffc928;color:#08306f;font-weight:800;font-size:62px;line-height:1.2;white-space:nowrap;box-shadow:0 12px 30px rgba(3,28,84,.35)}
+.head{position:absolute;left:50px;right:50px;top:196px;text-align:center}
+.head p{font-weight:900;font-size:90px;line-height:1.12;color:#fff;white-space:nowrap;text-shadow:0 5px 0 #0a3f9e,0 14px 30px rgba(3,28,84,.45)}
+.hp{display:inline-block;margin-top:22px;padding:15px 44px 12px;border-radius:28px;background:#ffc928;color:#08306f;font-weight:800;font-size:62px;line-height:1.2;white-space:nowrap;box-shadow:0 12px 30px rgba(3,28,84,.35)}
 #sub{position:absolute;left:90px;right:90px;top:1450px;text-align:center}
 #sub div{display:inline-block;padding:20px 34px 18px;border-radius:26px;background:rgba(5,30,82,.86);color:#fff;font-weight:700;font-size:56px;line-height:1.28;text-wrap:balance}
 #sub b{font-weight:700}
 </style>
 <div id="stage"><div id="bg"></div><div id="rays"><i></i></div><div id="glow"></div><div id="dots"></div><div id="shadow"></div><img id="r3d">
-<div id="title"><div id="t1"></div><div id="t2"></div></div><div id="title2"></div><div id="title3"><div id="f1"></div><div id="f2"></div></div><div id="head"></div><div id="sub"></div></div>
+<div id="title"><div id="t1"></div><div id="t2"></div></div><div id="title2"></div><div id="title3"><div id="f1"></div><div id="f2"></div></div><div id="heads"></div><div id="sub"></div></div>
 <script>
 const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const back=(p,s=1.6)=>{p=cl(p);return 1+(s+1)*(p-1)**3+s*(p-1)**2},cub=p=>1-(1-cl(p))**3;
@@ -43,7 +43,8 @@ window.init=c=>{C=c;
   $('t1').innerHTML=c.title.line1.split(' ').map(w=>`<span>${w}</span>`).join(' ');$('t2').textContent=c.title.line2;
   (c.crosses||[]).forEach(l=>{const d=document.createElement('div');d.className='bk';d.innerHTML='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#fff"/><circle cx="20" cy="20" r="16.5" fill="#e5202b"/><path d="M13 13L27 27M27 13L13 27" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span></span>';d.lastChild.textContent=l.text;$('title2').append(d)});
   if(c.final){$('f1').textContent=c.final.line1;$('f2').textContent=c.final.line2}else $('title3').style.display='none';
-  if(c.head)$('head').innerHTML=c.head.lines.map(l=>`<p>${l}</p>`).join('')+`<div id="hp">${c.head.pill}</div>`;
+  c.heads=c.heads||(c.head?[c.head]:[]);
+  $('heads').innerHTML=c.heads.map(h=>`<div class="head">${h.lines.map(l=>`<p${h.size?` style="font-size:${h.size}px"`:''}>${l}</p>`).join('')}${h.pill?`<div class="hp"${h.pill_size?` style="font-size:${h.pill_size}px"`:''}>${h.pill}</div>`:''}</div>`).join('');
   let r=11;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
   for(let k=0;k<26;k++){const d=document.createElement('div');d.className='dot';const s=8+rnd()*22;d.style.width=d.style.height=s+'px';$('dots').append(d);dots.push({d,x:rnd()*1080,y:rnd()*1920,v:14+rnd()*26,p:rnd()*6.28})}
   return document.fonts.load('900 40px P').then(()=>Promise.all([600,700,800].map(w=>document.fonts.load(w+' 40px P'))))};
@@ -60,8 +61,10 @@ window.seek=(t,src)=>{
   if(C.final){const q=cl((t-C.final.t+.3)/.28);$('title2').style.opacity=1-q;$('title2').style.transform=`translateY(${-60*q*q}px)`;
     [['f1',0],['f2',.3]].forEach(([i,d])=>{const p=(t-C.final.t-d)/.5;$(i).style.opacity=cl(p*3);$(i).style.transform=`scale(${Math.max(.01,.5+.5*back(p))})`})}
   if(C.final&&C.final.out!=null){const q=cl((t-C.final.out)/.28);$('title3').style.opacity=1-q;$('title3').style.transform=`translateY(${-60*q*q}px)`}
-  if(C.head){[...$('head').querySelectorAll('p')].forEach((e,k)=>{const p=(t-C.head.t-k*.16)/.55;e.style.opacity=cl(p*3);e.style.transform=`translateY(${(1-back(p))*70}px) scale(${.6+.4*back(p)})`});
-    const p=(t-C.head.t_pill)/.55;$('hp').style.opacity=cl(p*3);$('hp').style.transform=`scale(${Math.max(.01,.5+.5*back(p))})`}
+  C.heads.forEach((H,j)=>{const E=$('heads').children[j];
+    [...E.querySelectorAll('p')].forEach((e,k)=>{const p=(t-H.t-k*.16)/.55;e.style.opacity=cl(p*3);e.style.transform=`translateY(${(1-back(p))*70}px) scale(${.6+.4*back(p)})`});
+    const e=E.querySelector('.hp');if(e){const p=(t-H.t_pill)/.55,q=t-H.t_pill-1.2,pulse=H.pulse&&q>0?1+.03*Math.sin(q*4.2)*cl(q):1;e.style.opacity=cl(p*3);e.style.transform=`scale(${Math.max(.01,.5+.5*back(p))*pulse})`}
+    if(H.out!=null){const q=cl((t-H.out)/.28);E.style.opacity=1-q;E.style.transform=`translateY(${-60*q*q}px)`}});
   let h='';for(const l of C.subs){const a=l.words[0][1]-.06,b=l.end;if(t>=a&&t<b){
     const p=cl((t-a)/.16);h=`<div style="opacity:${cub(p)};transform:scale(${.92+.08*cub(p)})">`+l.words.map(w=>`<b style="color:${t>=w[1]-.03?'#ffd54a':'#fff'}">${w[0]}</b>`).join(' ')+'</div>'}}
   $('sub').innerHTML=h;

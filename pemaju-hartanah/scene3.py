@@ -17,7 +17,7 @@ def build():
     prism(rrect(0, -3.68, 5.8, .13, .06), -.47, -.4, "tag2", g)
     for sx in (-1, 1): bar(sx*.42, .75, 2.1, .13, math.pi/2-sx*.45, -.52, -.4, "white", g, .02)
     for n in ("tag", "ok_hero", "key"):                             # floating icons cast no shadow on the roof
-        for o in G[n]["o"].children: o.visible_shadow = n == "key"
+        for o in G[n]["o"].children: o.visible_shadow = False
     for k in range(len(STARS)):
         g = group(f"star{k}", (0, 0, 0), 0, 1, "c2"); prism([(r*math.cos(a), r*math.sin(a)) for a, r in [(i*math.pi/4, 1 if i % 2 == 0 else .3) for i in range(8)]], -.08, .08, "star", g)
 

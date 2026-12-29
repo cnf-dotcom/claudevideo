@@ -18,3 +18,5 @@ Clip 2 ("Bukan Ejen") uses `scene2.py`, which starts on clip 1's last frame, wit
 `voice.py` generates and transcribes takes of the shared voice.
 
 Clip 3 ("Harga Pemaju") uses `scene3.py` with `clip3/timing.json` and `clip3/voiceover.wav` (voice delay 600 ms). Pass `10*(clip-1)` as the last `mux.sh` argument so the music stays continuous.
+
+Clip 4 ("Hubungi Kami") uses `scene4.py` with `clip4/timing.json` and `clip4/voiceover.wav` (voice delay 800 ms).
