@@ -23,4 +23,4 @@ Clip 4 ("Hubungi Kami") uses `scene4.py` with `clip4/timing.json` and `clip4/voi
 
 `pemaju_hartanah_gabungan_40s.mp4` is all four clips joined with `join.sh`.
 
-The Jubimas logo (`assets/jubimas_logo.png`) sits in a white card at the top centre of every clip; `logo_in` in `clip1/timing.json` sets when it pops in.
+The Jubimas logo (`assets/jubimas_logo.png`) sits without a background at the top centre of every clip; `logo_in` in `clip1/timing.json` sets when it pops in.
