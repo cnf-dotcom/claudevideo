@@ -5,19 +5,19 @@
 *{margin:0;box-sizing:border-box}html,body{background:transparent;overflow:hidden}
 body{font-family:M;color:#0f1859;position:relative;width:100vw;height:100vh}
 #haze,#haze2{position:absolute;inset:0}
-.v #haze{background:linear-gradient(180deg,rgba(251,247,239,.97) 0,rgba(251,247,239,.94) 500px,rgba(251,247,239,.62) 650px,rgba(251,247,239,0) 830px)}
+.v #haze{background:linear-gradient(180deg,rgba(251,247,239,.97) 0,rgba(251,247,239,.94) 560px,rgba(251,247,239,.62) 700px,rgba(251,247,239,0) 860px)}
 .v #haze2{background:linear-gradient(180deg,rgba(251,247,239,.98) 0,rgba(251,247,239,.96) 780px,rgba(251,247,239,.5) 960px,rgba(251,247,239,0) 1130px)}
 .h #haze{background:linear-gradient(90deg,rgba(251,247,239,.97) 0,rgba(251,247,239,.94) 640px,rgba(251,247,239,.55) 860px,rgba(251,247,239,0) 1100px)}
 .h #haze2{background:linear-gradient(90deg,rgba(251,247,239,.98) 0,rgba(251,247,239,.96) 780px,rgba(251,247,239,.5) 980px,rgba(251,247,239,0) 1180px)}
 .s{position:absolute;opacity:0}
-.v .s{left:72px;right:60px;top:172px}.h .s{left:110px;width:900px;top:360px}
+.v .s{left:72px;right:60px;top:172px}.h .s{left:110px;width:900px;top:335px}
 .ln{overflow:hidden;padding:.06em 0 .16em;margin-bottom:-.16em}.ln>span{display:inline-block;white-space:nowrap}
 .st{font-weight:700;font-size:36px;color:#9a6a08;margin-bottom:2px}
 .t{font-weight:800;font-size:96px;line-height:1.06;letter-spacing:-.025em}
 .d{font-weight:600;font-size:41px;line-height:1.3;color:#3a4270;margin-top:22px}
 .h .t{font-size:92px}.h .d{font-size:36px}
 #bar{position:absolute;display:flex;gap:12px;opacity:0}
-.v #bar{left:72px;width:936px;top:590px}.h #bar{left:110px;width:600px;top:742px}
+.v #bar{left:72px;width:936px;top:650px}.h #bar{left:110px;width:600px;top:772px}
 #bar i{flex:1;height:10px;border-radius:5px;background:rgba(15,24,89,.16);overflow:hidden}#bar b{display:block;height:100%;width:0;border-radius:5px;background:#d99a1c}
 #logo{position:absolute}.v #logo{right:60px;top:150px;width:196px}.h #logo{left:104px;top:70px;width:220px}
 #end{position:absolute;opacity:0}
@@ -28,26 +28,26 @@ body{font-family:M;color:#0f1859;position:relative;width:100vw;height:100vh}
 <div id="end"><img src="../kos-rumah-283k/assets/jubimas_logo.png"><div class="t"></div></div>
 <script>
 const V=location.hash!='#h';document.body.className=V?'v':'h';
-const CUT=[1.2,2.6,4.0,5.4,6.8,8.2];
-const S=[[null,['Rumah baru','pertama anda'],'5 langkah, dari bajet hingga kunci'],
-['Langkah 1',['Rancang','kewangan'],'Semak DSR, CCRIS dan CTOS'],
-['Langkah 2',['Pilih','rumah'],'Lawati galeri dan rumah contoh'],
-['Langkah 3',['Mohon','pinjaman'],'Hantar ke beberapa bank'],
-['Langkah 4',['Tandatangan','perjanjian'],'SPA dan perjanjian pinjaman'],
-['Langkah 5',['Terima','kunci'],'Rumah siap, kunci di tangan']];
+const CUT=[2.2,5.0,7.8,10.6,13.4,17.6];
+const S=[[null,['Rumah baru','pertama anda'],['5 langkah, dari bajet hingga kunci']],
+['Langkah 1',['Rancang','kewangan'],['Semak DSR, CCRIS dan CTOS','Sediakan dokumen pendapatan']],
+['Langkah 2',['Pilih','rumah'],['Lawati galeri dan rumah contoh','Pilih unit yang sesuai bajet']],
+['Langkah 3',['Mohon','pinjaman'],['Hantar ke beberapa bank','Tunggu penilaian dan kelulusan']],
+['Langkah 4',['Tandatangan','perjanjian'],['SPA dan perjanjian pinjaman','Disemak bersama peguam']],
+['Langkah 5',['Terima','kunci'],['Bank bayar ikut peringkat binaan','Rumah siap, kunci di tangan']]];
 const ln=a=>a.map(x=>`<div class="ln"><span>${x}</span></div>`).join('');
-ss.innerHTML=S.map(s=>`<div class="s">${s[0]?`<div class="st ln"><span>${s[0]}</span></div>`:'<div class="st">&nbsp;</div>'}<div class="t">${ln(s[1])}</div><div class="d ln"><span>${s[2]}</span></div></div>`).join('');
+ss.innerHTML=S.map(s=>`<div class="s">${s[0]?`<div class="st ln"><span>${s[0]}</span></div>`:'<div class="st">&nbsp;</div>'}<div class="t">${ln(s[1])}</div><div class="d">${ln(s[2])}</div></div>`).join('');
 document.querySelector('#end .t').innerHTML=ln(V?['Membimbing setiap','langkah ke rumah','pertama anda']:['Membimbing','setiap langkah ke','rumah pertama anda']);
 bar.innerHTML='<i><b></b></i>'.repeat(5);
 const cl=x=>Math.max(0,Math.min(1,x)),L=(t,a,b)=>cl((t-a)/(b-a)),o3=x=>1-(1-x)**3,io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2;
-function up(el,t,t0){[...el.querySelectorAll('.ln>span')].forEach((e,i)=>e.style.transform=`translateY(${(1-o3(L(t,t0+i*.05,t0+i*.05+.34)))*125}%)`)}
+function up(el,t,t0){[...el.querySelectorAll('.ln>span')].forEach((e,i)=>e.style.transform=`translateY(${(1-o3(L(t,t0+i*.07,t0+i*.07+.45)))*125}%)`)}
 window.draw=t=>{
- const e=io(L(t,8.15,8.6));haze.style.opacity=1-e;haze2.style.opacity=e;
- document.querySelectorAll('.s').forEach((el,i)=>{const a=i?CUT[i-1]-.08:-9,b=(i==0?CUT[0]:CUT[i])-.2;
-  el.style.opacity=t<a?0:1-L(t,b,b+.12);up(el,t,a)});
- bar.style.opacity=L(t,1.1,1.3)*(1-L(t,8.0,8.15));
- document.querySelectorAll('#bar b').forEach((b,i)=>b.style.width=100*io(L(t,CUT[i]-.1,CUT[i]+.45))+'%');
- logo.style.opacity=1-L(t,8.0,8.2);
- end.style.opacity=t<8.3?0:1;const k=o3(L(t,8.3,8.75));const im=document.querySelector('#end img');im.style.opacity=L(t,8.3,8.5);im.style.transform=`scale(${.82+.18*k})`;
- up(end,t,8.48);
+ const e=io(L(t,17.5,18.15));haze.style.opacity=1-e;haze2.style.opacity=e;
+ document.querySelectorAll('.s').forEach((el,i)=>{const a=i?CUT[i-1]-.08:-9,b=(i==0?CUT[0]:CUT[i])-.28;
+  el.style.opacity=t<a?0:1-L(t,b,b+.18);up(el,t,a);const q=el.querySelectorAll('.d .ln>span')[1];if(q){const w=a+(i==5?1.75:.75);q.style.transform=`translateY(${(1-o3(L(t,w,w+.4)))*125}%)`}});
+ bar.style.opacity=L(t,2.0,2.3)*(1-L(t,17.3,17.5));
+ document.querySelectorAll('#bar b').forEach((b,i)=>b.style.width=100*io(L(t,CUT[i]-.1,CUT[i]+.6))+'%');
+ logo.style.opacity=1-L(t,17.3,17.55);
+ end.style.opacity=t<17.7?0:1;const k=o3(L(t,17.7,18.3));const im=document.querySelector('#end img');im.style.opacity=L(t,17.7,17.95);im.style.transform=`scale(${.82+.18*k})`;
+ up(end,t,17.95);
 };draw(0)</script>

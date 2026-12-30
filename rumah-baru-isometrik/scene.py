@@ -2,7 +2,7 @@
 
     python3 scene.py <v|h> <out_dir> [--frames a-b|a,b,c] [--scale 0.667] [--spp 16] [--save file.blend]
 
-v = 9:16, h = 16:9.  10 s @ 30 fps.
+v = 9:16, h = 16:9.  20 s @ 30 fps.
 """
 import bpy, bmesh, math, os, random, time, types, argparse, warnings
 from mathutils import Vector, Matrix
@@ -16,8 +16,8 @@ ap.add_argument('--frames'); ap.add_argument('--scale', type=float, default=1.0)
 ap.add_argument('--spp', type=int, default=16); ap.add_argument('--save')
 A = ap.parse_args()
 
-FPS, N = 30, 300
-CUT = [1.2, 2.6, 4.0, 5.4, 6.8, 8.2]          # masa mula langkah 1..5, kemudian penutup
+FPS, N = 30, 600
+CUT = [2.2, 5.0, 7.8, 10.6, 13.4, 17.6]          # masa mula langkah 1..5, kemudian penutup
 
 # ------------------------------------------------------------------ easing
 def cl(x): return max(0.0, min(1.0, x))
@@ -158,10 +158,15 @@ def logo(w, loc, parent=None, rot=(math.pi/2, 0, 0)):
     me.materials.append(MATS['logo']); return place(me, 'logo', loc, parent, 0, rot)
 
 ANIM = []       # (obj, fn(t)->None, [data paths])
-def anim(o, fn, *paths):
+K = 1.0         # kelajuan animasi stesen semasa, relatif kepada T
+T = 0.0
+def anim(o, fn, *paths, raw=False):
     # beku nilai global semasa (T, x, y ...) supaya setiap stesen guna masanya sendiri
     if fn.__closure__ is None: fn = types.FunctionType(fn.__code__, dict(globals()), fn.__name__, fn.__defaults__)
-    ANIM.append((o, fn, paths))
+    if not raw and K != 1:
+        def g(t, fn=fn, T=T, K=K): fn(T+(t-T)*K)
+        ANIM.append((o, g, paths))
+    else: ANIM.append((o, fn, paths))
 def pop(o, t0, d=.4, s=1.6, axis='xyz', base=1.0):
     def f(t, o=o):
         k = max(1e-3, back(lin(t, t0, t0+d), s))
@@ -258,8 +263,8 @@ for i in range(-15, 11):
         o = place(me, f'blk{i}_{j}', c, scale=(1, 1, zs))
         d = math.hypot(sx - scr(STC[0])[0], (sy - scr(STC[0])[1])*.8)
         if d < 34:
-            t0 = -.5 + d*.024
-            anim(o, lambda t, o=o, t0=t0, zs=zs: setattr(o, 'scale', (1, 1, zs*max(.02, back(lin(t, t0, t0+.6), 1.1)))), 'scale')
+            t0 = -.6 + d*.042
+            anim(o, lambda t, o=o, t0=t0, zs=zs: setattr(o, 'scale', (1, 1, zs*max(.02, back(lin(t, t0, t0+.9), 1.1)))), 'scale')
 # jalan
 MB().box(-16, 16, -.2, 420, 420, .2, 'road').obj('tanah')
 b = MB()
@@ -277,12 +282,12 @@ b.obj('garisan')
 RT = [Vector(p) for p in [(4, -26), (4, -4), (4, 12), (-12, 12), (-12, 28), (-33.4, 28), (-33.4, 29.75)]]
 SEG = [(RT[i+1]-RT[i]).length for i in range(len(RT)-1)]
 CUM = [sum(SEG[:i]) for i in range(len(SEG)+1)]
-STOP = [(-.5, 5), (1.2, CUM[1]-.2), (2.6, CUM[2]-.2), (4.0, CUM[3]-.2), (5.4, CUM[4]-.2), (6.8, CUM[5]-8), (7.75, CUM[6])]
-MOVE = .72
+STOP = [(-.5, 5), (CUT[0], CUM[1]-.2), (CUT[1], CUM[2]-.2), (CUT[2], CUM[3]-.2), (CUT[3], CUM[4]-.2), (CUT[4], CUM[5]-8), (CUT[4]+2.2, CUM[6])]
+MOVE = 1.15
 def car_s(t):
     s = STOP[0][1]
     for k in range(1, len(STOP)):
-        tc, d = STOP[k]; a, e = (-.3, 1.3) if k == 1 else (tc-MOVE/2, tc+MOVE/2+.1)
+        tc, d = STOP[k]; a, e = (-.4, 2.3) if k == 1 else (tc-MOVE/2, tc+MOVE/2+.1)
         s += (d-STOP[k-1][1])*io(lin(t, a, e))
     return s
 def on_route(s):
@@ -314,6 +319,25 @@ def f(t):
     p, a = car_pose(car_s(t)); car.location = (p.x, p.y, .04 if p.y < 28.05 else lerp(.04, .22, cl((p.y-28.05)/1.0))); car.rotation_euler = (0, 0, a); car.scale = (1.25,)*3
 anim(car, f, 'location', 'rotation_euler')
 
+# trafik latar: (paksi, garis jalan, lorong, mula, laju, warna)
+TRAFIK = [('x', 4, 0.5, -46, 3.0, 'white'), ('x', 4, -0.5, 34, -2.6, 'goldm'), ('y', -4, -0.5, 42.4, -2.4, 'white'), ('y', -4, 0.5, -34, 2.2, 'stone'), ('y', -20, 0.5, -10, 2.0, 'white'), ('y', -20, -0.5, 62, -2.3, 'goldm'), ('x', 20, 0.5, -63.5, 2.2, 'white'), ('x', 20, -0.5, 22, -2.0, 'stone'), ('x', 36, 0.5, -60, 1.9, 'white'), ('x', 36, -0.5, -0.7, -2.1, 'goldm'), ('y', -36, 0.5, 11.4, 1.6, 'white'), ('y', 12, 0.5, -20, 2.0, 'white'), ('x', -12, -0.5, 30, -2.2, 'white')]
+def traf(q, t): return q[3]+q[4]*t
+CM = {}
+for ax, line, lane, p0, v, m in TRAFIK:
+    if m not in CM:
+        b = MB().box(0, 0, .14, 1.35, .62, .24, m).box(-.08, 0, .36, .74, .54, .22, 'glass').box(-.08, 0, .56, .62, .52, .04, m)
+        for x in (-.42, .42):
+            for y in (-.3, .3): b.cyl(0, 0, -.05, .14, .1, 'black', seg=16, M=Matrix.Translation((x, y, .14)) @ Matrix.Rotation(math.pi/2, 4, 'X'))
+        CM[m] = b.mesh('trafik')
+    # memandu di sebelah kiri
+    side = (1 if v > 0 else -1)*(1 if ax == 'x' else -1)*.5
+    o = place(CM[m], 'trafik', rot=(0, 0, (0 if v > 0 else math.pi)+(math.pi/2 if ax == 'y' else 0)), scale=(1.1,)*3)
+    def f(t, o=o, ax=ax, line=line, side=side, p0=p0, v=v): o.location = (p0+v*t, line+side, .01) if ax == 'x' else (line+side, p0+v*t, .01)
+    anim(o, f, 'location', raw=True)
+    for i in range(0, 601, 3):                     # tiada pelanggaran dengan kereta utama
+        t = i/30; h = on_route(car_s(t)); q = (p0+v*t, line+side) if ax == 'x' else (line+side, p0+v*t)
+        if math.hypot(h.x-q[0], h.y-q[1]) < 2.0: print('AWAS kereta', ax, line, p0, v, round(t, 1), flush=True); break
+
 def person(x, y, z, shirt, parent, t0, k=1.0, hair='black'):
     b = MB().cyl(0, 0, 0, .13, .34, 'deep', .11, seg=14).cyl(0, 0, .32, .16, .34, shirt, .1, seg=14).ball(0, 0, .8, .135, 'skin').ball(0, .03, .84, .14, hair)
     o = b.obj('orang', (x, y, z), parent); pop(o, t0, .35, 2, base=k); return o
@@ -325,12 +349,12 @@ def station(k):
     for q in (-1, 1): b.box(0, q*2.6, .2, 5.28, .07, .02, 'gold').box(q*2.6, 0, .2, .07, 5.28, .02, 'gold')
     b.obj('bingkai', parent=e)
     n = text(str(k+1), 4.6, 'goldm', (-.15, .15, .2), e, (0, 0, math.pi/4), .16, 900)      # nombor langkah, hilang bila model muncul
-    t0 = CUT[k]-.5
+    t0 = CUT[k]-.95
     def f(t, n=n, t0=t0): n.scale = (max(.001, 1-io(lin(t, t0, t0+.25))),)*3
-    anim(n, f, 'scale')
+    anim(n, f, 'scale', raw=True)
     return e
 Q = .2
-e = station(0); T = CUT[0]-.12
+e = station(0); T = CUT[0]-.12; K = 0.62
 cb = empty('papan', (-.75, .9, Q), e, (math.radians(-7), 0, math.radians(24))); pop(cb, T-.25, .5, 1.3)
 MB().box(0, 0, 0, 2.9, .16, 3.9, 'navy').obj('klip', parent=cb, bevel=.07)
 MB().box(0, -.1, .18, 2.5, .06, 3.3, 'paper').obj('kertas', parent=cb, bevel=.02)
@@ -383,7 +407,7 @@ def whole_house(acc, roof):
 MATS['GL'] = MATS['glass']
 
 # ------------------------------------------------------------------ 2 PILIH RUMAH
-e = station(1); T = CUT[1]-.12
+e = station(1); T = CUT[1]-.12; K = 0.62
 g = empty('galeri', (-.2, 1.75, Q), e); pop(g, T-.3, .5, 1.1, 'z')
 b = MB().box(0, 0, 0, 3.9, 1.5, .1, 'stone').box(0, 0, .1, 3.5, 1.2, 1.2, 'glass2').box(0, -.1, 1.3, 4.2, 1.8, .16, 'white').box(0, -.1, 1.46, 3.9, 1.5, .03, 'deep')
 for i in range(8): b.box(-1.75+i*.5, -.63, .1, .05, .06, 1.2, 'white')
@@ -409,7 +433,7 @@ anim(pin, f, 'location', 'scale')
 person(-1.75, -2.0, Q, 'navy', e, T+.1, 1.2); person(-1.3, -2.15, Q, 'goldm', e, T+.16, 1.12, 'trunk')
 
 # ------------------------------------------------------------------ 3 MOHON PINJAMAN
-e = station(2); T = CUT[2]-.12
+e = station(2); T = CUT[2]-.12; K = 0.62
 bk = empty('bank', (-.3, .75, Q), e); pop(bk, T-.3, .5, 1.1, 'z')
 b = MB()
 for i in range(3): b.box(0, -.15-i*-.0, i*.14, 4.9-i*.3, 3.7-i*.3, .14, 'stone')
@@ -441,7 +465,7 @@ b = MB()
 for x, y in ((-2.3, -1.75), (2.4, 2.4)): b.cypress(0, 0, 0, 1.3); o = b.obj('pk', (x, y, Q), e); pop(o, T, .4); b = MB()
 
 # ------------------------------------------------------------------ 4 TANDATANGAN PERJANJIAN
-e = station(3); T = CUT[3]-.12
+e = station(3); T = CUT[3]-.12; K = 0.62
 o = MB().box(0, .1, 0, 4.9, 4.7, .28, 'navy').box(0, .1, .28, 4.6, 4.4, .02, 'gold').box(0, .1, .3, 4.5, 4.3, .012, 'deep').obj('meja', (0, 0, Q), e, .02); pop(o, T-.45, .45, 1.2)
 dk = empty('dokumen', (0, .2, Q+1.0), e, (math.radians(33), 0, 0)); pop(dk, T-.3, .5, 1.2, base=1.12)
 MB().box(.12, .1, -.12, 3.3, 4.2, .05, 'stone').box(.06, .05, -.06, 3.3, 4.2, .05, 'ivory').box(0, 0, 0, 3.3, 4.2, .05, 'paper').box(0, 1.72, .05, 3.3, .76, .012, 'navy').obj('kerta', parent=dk)
@@ -470,7 +494,7 @@ b.poly([((.44 if k % 2 else .37)*math.cos(k*math.pi/16), (.44 if k % 2 else .37)
 tick(.34, 'white', (0, 0, .11), se, .08, .02, (0, 0, 0)); pop(se, T+.8, .3, 3)
 
 # ------------------------------------------------------------------ 5 TERIMA KUNCI
-e = station(4); T = CUT[4]-.12
+e = station(4); T = CUT[4]-.12; K = 0.5
 MB().box(0, 0, .2, 5.4, 5.4, .03, 'grass').box(-1.4, -2.05, .2, 1.5, 1.5, .05, 'stone').box(.05, -2.1, .2, .6, 1.4, .045, 'sand').obj('laman', parent=e)
 MATS['GL'] = MATS['glow']
 H0 = Vector((-.2, .45, Q+.03))
@@ -512,12 +536,12 @@ fob = empty('fob', (.0, 0, 1.2), key)
 # ------------------------------------------------------------------ cahaya
 sun = bpy.data.lights.new('matahari', 'SUN'); so = place(sun, 'matahari'); sun.angle = math.radians(2.6)
 def f(t):
-    k = io(lin(t, 5.6, 8.0)); d = Vector((lerp(-.62, -.9, k), lerp(-.62, -.55, k), lerp(.95, .72, k)))
+    k = io(lin(t, 11.0, 16.0)); d = Vector((lerp(-.62, -.9, k), lerp(-.62, -.55, k), lerp(.95, .72, k)))
     so.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
-anim(so, f, 'rotation_euler')
+anim(so, f, 'rotation_euler', raw=True)
 def f(t):
-    k = io(lin(t, 5.6, 8.0)); sun.energy = lerp(4.3, 4.3, k); sun.color = (1, lerp(.92, .80, k), lerp(.78, .55, k))
-anim(sun, f, 'energy', 'color')
+    k = io(lin(t, 11.0, 16.0)); sun.energy = lerp(4.3, 4.3, k); sun.color = (1, lerp(.92, .80, k), lerp(.78, .55, k))
+anim(sun, f, 'energy', 'color', raw=True)
 GL = next(n for n in MATS['glow'].node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Emission Strength']
 next(n for n in MATS['glow'].node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Emission Color'].default_value = hexlin('FFC868')
 anim(GL, lambda t: setattr(GL, 'default_value', 1.5*io(lin(t, T+.55, T+1.0))), 'default_value')
@@ -540,19 +564,19 @@ CZ = [1.7, 1.75, 2.5, 1.0, 2.55]
 def cam_state(t):
     pts = [STC[k]+Vector((0, 0, CZ[k])) for k in range(5)]
     p = pts[0].copy()
-    for k in range(1, 5): p += (pts[k]-pts[k-1])*io(lin(t, CUT[k]-.36, CUT[k]+.3))
+    for k in range(1, 5): p += (pts[k]-pts[k-1])*io(lin(t, CUT[k]-.52, CUT[k]+.45))
     W = WS
-    W += (W0-WS)*(1-io(lin(t, .15, 1.35)))
+    W += (W0-WS)*(1-io(lin(t, .45, 2.45)))
     for k in range(5):                       # tolak masuk perlahan semasa berhenti, lega semasa bergerak
-        a, b = CUT[k]+.2, CUT[k]+1.15; W -= .035*WS*lin(t, a, b)*(1-io(lin(t, b, b+.35)) if k < 4 else 1)
-    W += (WE-WS)*io(lin(t, 8.0, 8.95)) + .03*WE*lin(t, 8.9, 10)
-    k0 = io(lin(t, .15, 1.35)); ke = io(lin(t, 8.0, 8.95))
+        a, b = CUT[k]+.3, CUT[k+1]-.55; W -= .055*WS*lin(t, a, b)*(1-io(lin(t, b, b+.5)) if k < 4 else 1)
+    W += (WE-WS)*io(lin(t, 17.3, 18.6)) + .03*WE*lin(t, 18.3, 20)
+    k0 = io(lin(t, .45, 2.45)); ke = io(lin(t, 17.3, 18.6))
     ox, oy = OX*k0, lerp(-.12 if V else -.05, OY, k0)
     if V: oy = lerp(oy, -.36, ke)
     return p - RGT*ox*W - UP*oy*W, W
 def f(t): p, W = cam_state(t); cam.location = p - fw*120
-anim(cam, f, 'location')
-anim(cd, lambda t: setattr(cd, 'ortho_scale', cam_state(t)[1]), 'ortho_scale')
+anim(cam, f, 'location', raw=True)
+anim(cd, lambda t: setattr(cd, 'ortho_scale', cam_state(t)[1]), 'ortho_scale', raw=True)
 
 # ------------------------------------------------------------------ bake keyframe
 LAST = {}
